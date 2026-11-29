@@ -196,7 +196,7 @@ export function ExteriorDetailingCharlottePage() {
               <div key={pkg.name} className={`rounded-2xl bg-card border p-7 flex flex-col relative ${pkg.popular ? "border-gold shadow-lg shadow-gold/10" : "border-border"}`}>
                 {pkg.popular && <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-gold text-gold-foreground text-xs font-bold rounded-full">Most Popular</div>}
                 <h3 className="font-bold text-xl mb-1">{pkg.name}</h3>
-                <p className="text-2xl font-black mb-2"><PriceLabel price={pkg.price} /></p>
+                <p className={pkg.price.startsWith("Starting") ? "text-2xl font-black mb-2" : "text-sm font-semibold text-gold mb-2"}><PriceLabel price={pkg.price} /></p>
                 <p className="text-xs text-muted-foreground mb-4"><strong>Best for:</strong> {pkg.best}</p>
                 <ul className="space-y-2 mb-6 flex-1">
                   {pkg.features.map((f) => (
@@ -212,7 +212,7 @@ export function ExteriorDetailingCharlottePage() {
               </div>
             ))}
           </div>
-          <p className="text-xs text-muted-foreground text-center mt-4">Prices shown for sedans. SUVs, trucks, and larger vehicles priced individually. <Link to="/services" className="text-gold hover:underline">View all packages \u2192</Link></p>
+          <p className="text-xs text-muted-foreground text-center mt-4">Prices shown for sedans. SUVs, trucks, and larger vehicles priced individually. <Link to="/services" className="text-gold hover:underline">View all packages {"\u2192"}</Link></p>
           <StartingPriceNote className="text-center" />
         </div>
       </section>
