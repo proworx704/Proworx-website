@@ -10,8 +10,7 @@ import { RelatedCharlotteServices } from "@/components/RelatedCharlotteServices"
 
 const PACKAGES = [
   { name: "Standard Exterior", price: "Starting at $104", features: ["Hand wash & dry", "Tire & wheel cleaning", "Tire dressing", "Exterior glass cleaning", "Door jamb wipe-down"], best: "Quick refresh \u2014 removes dirt, grime, and road film" },
-  { name: "Premium Exterior", price: "Starting at $210", features: ["Everything in Standard", "Clay bar decontamination", "1-step polish", "Paint sealant application", "Plastic & trim dressing", "Exhaust tip polishing"], popular: true, best: "Deep clean & protect \u2014 removes contaminants and seals paint" },
-  { name: "Elite Exterior", price: "Starting at $499", features: ["Everything in Premium", "Multi-step paint correction", "12-month ceramic wax", "Ceramic tire dressing", "Trim ceramic coating", "Water spot removal"], best: "Show-car finish \u2014 correction, ceramic, and long-term protection" },
+  { name: "Exterior Add-Ons", popular: false, price: "Add to any exterior detail", features: ["Paint sealant (~6 months), starting at $80", "Ceramic wax (~12 months), starting at $120", "Headlight restoration + UV sealant, starting at $80", "Trim restoration, starting at $80", "Iron decontamination (wheels), starting at $40", "Ceramic tire dressing, starting at $20"], best: "Extra shine, protection, and restoration" },
 ];
 
 const EXTERIOR_SERVICES = [
@@ -80,19 +79,17 @@ export function ExteriorDetailingCharlottePage() {
                 "@type": "OfferCatalog",
                 "name": "Exterior Detailing Packages",
                 "itemListElement": [
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Standard Exterior Detail" }, "price": "138", "priceCurrency": "USD" },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Premium Exterior Detail" }, "price": "210", "priceCurrency": "USD" },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Elite Exterior Detail" }, "price": "499", "priceCurrency": "USD" }
+                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Standard Exterior Detail" }, "price": "138", "priceCurrency": "USD" }
                 ]
               }
             },
             {
               "@type": "FAQPage",
               "mainEntity": [
-                { "@type": "Question", "name": "How much does exterior detailing cost in Charlotte NC?", "acceptedAnswer": { "@type": "Answer", "text": "Exterior detailing in Charlotte starts at $104 for a Standard Exterior (sedan) which includes hand wash, tire and wheel cleaning, and glass. Premium packages with clay bar and polish start at $210. Elite packages with paint correction and ceramic protection start at $499. Prices vary by vehicle size." }},
+                { "@type": "Question", "name": "How much does exterior detailing cost in Charlotte NC?", "acceptedAnswer": { "@type": "Answer", "text": "Exterior detailing in Charlotte starts at $104 for a Standard Exterior (sedan), $125 for a small SUV or truck, and $146 for a large SUV, truck, or van. It includes a hand wash, tire and wheel cleaning, and glass. Add-ons like paint sealant, ceramic wax, and headlight restoration can be added, and paint correction is a separate service starting at $618." }},
                 { "@type": "Question", "name": "What is the difference between a car wash and exterior detailing?", "acceptedAnswer": { "@type": "Answer", "text": "A car wash removes surface dirt. Exterior detailing goes much deeper: clay bar decontamination removes embedded particles, machine polishing corrects paint imperfections, and sealants or ceramic coatings provide lasting protection. Detailing restores and protects your paint; a wash just cleans it." }},
                 { "@type": "Question", "name": "Do you offer paint correction in Charlotte?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. ProWorx offers single-stage and multi-stage paint correction. We use professional dual-action and rotary polishers with GYEON and Rupes compounds to safely remove swirl marks, light scratches, water spots, and oxidation. Results are dramatic and lasting, especially when followed by ceramic coating." }},
-                { "@type": "Question", "name": "How long does exterior detailing take?", "acceptedAnswer": { "@type": "Answer", "text": "A Standard Exterior takes about 1\u20131.5 hours. Premium with clay bar and polish takes 2\u20133 hours. Elite with full paint correction and ceramic application can take 4\u20138 hours depending on paint condition. We take the time needed to do it right." }},
+                { "@type": "Question", "name": "How long does exterior detailing take?", "acceptedAnswer": { "@type": "Answer", "text": "A Standard Exterior takes about 1 hour 15 minutes to 1 hour 45 minutes depending on vehicle size. Add-ons like paint sealant or ceramic wax add time. Paint correction is a separate service and can take a full day or more depending on paint condition." }},
                 { "@type": "Question", "name": "Will detailing remove scratches from my car?", "acceptedAnswer": { "@type": "Answer", "text": "Detailing with paint correction can remove or significantly reduce light scratches, swirl marks, water spots, and oxidation. Deep scratches that have gone through the clear coat may need touch-up paint first. During your free consultation, we will assess your paint and set realistic expectations." }}
               ]
             }
@@ -191,10 +188,10 @@ export function ExteriorDetailingCharlottePage() {
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Exterior Detailing Packages \u2014 Charlotte, NC</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Transparent pricing for every level of exterior care. Choose the right package for your vehicle's needs.
+              Transparent pricing for professional exterior care, with add-ons to customize your detail.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {PACKAGES.map((pkg) => (
               <div key={pkg.name} className={`rounded-2xl bg-card border p-7 flex flex-col relative ${pkg.popular ? "border-gold shadow-lg shadow-gold/10" : "border-border"}`}>
                 {pkg.popular && <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-gold text-gold-foreground text-xs font-bold rounded-full">Most Popular</div>}
@@ -251,10 +248,10 @@ export function ExteriorDetailingCharlottePage() {
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-10 text-center">Exterior Detailing FAQ \u2014 Charlotte, NC</h2>
             <div className="space-y-6">
               {[
-                { q: "How much does exterior detailing cost in Charlotte NC?", a: "Exterior detailing in Charlotte starts at $104 for a Standard Exterior (sedan), which includes hand wash, tire and wheel cleaning, and glass. Premium packages with clay bar and polish start at $210. Elite packages with paint correction and ceramic protection start at $499. Prices vary by vehicle size and condition." },
+                { q: "How much does exterior detailing cost in Charlotte NC?", a: "Exterior detailing in Charlotte starts at $104 for a Standard Exterior (sedan), $125 for a small SUV or truck, and $146 for a large SUV, truck, or van. It includes a hand wash, tire and wheel cleaning, and glass. Add-ons like paint sealant, ceramic wax, and headlight restoration can be added, and paint correction is a separate service starting at $618." },
                 { q: "What is the difference between a car wash and exterior detailing?", a: "A car wash removes surface dirt. Exterior detailing is a multi-step process: thorough hand wash, clay bar decontamination to remove bonded contaminants, machine polishing to correct paint imperfections, and sealant or ceramic coating for lasting protection. Detailing restores and protects; a wash just cleans." },
                 { q: "Do you offer paint correction in Charlotte?", a: "Yes. ProWorx offers single-stage enhancement polishing and multi-stage paint correction. We use professional dual-action and rotary polishers with GYEON and Rupes compounds to safely remove swirl marks, light scratches, water spots, and oxidation. Correction is recommended before ceramic coating for the best results." },
-                { q: "How long does exterior detailing take?", a: "A Standard Exterior takes about 1\u20131.5 hours. Premium with clay bar and polish runs 2\u20133 hours. Elite with full paint correction and ceramic application can take 4\u20138 hours depending on paint condition and vehicle size. We never rush \u2014 the finish is worth the time." },
+                { q: "How long does exterior detailing take?", a: "A Standard Exterior takes about 1 hour 15 minutes to 1 hour 45 minutes depending on vehicle size. Add-ons like paint sealant or ceramic wax add time. Paint correction is a separate service and can take a full day or more depending on paint condition." },
                 { q: "Will detailing remove scratches from my car?", a: "Paint correction can remove or significantly reduce light scratches, swirl marks, water spots, and oxidation. Deep scratches through the clear coat may need touch-up paint first. During your free consultation, we assess your paint condition and set realistic expectations." },
                 { q: "How long does ceramic coating last?", a: "Our GYEON and IGL ceramic coatings last 1 year to a lifetime depending on the product chosen. Ceramic provides hydrophobic protection, UV resistance, chemical resistance, and makes maintenance washes easier. We offer 1-year, 3-year, and lifetime options with the GYEON Infinite series." },
               ].map((faq) => (

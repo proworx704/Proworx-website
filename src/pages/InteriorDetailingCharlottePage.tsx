@@ -10,8 +10,7 @@ import { RelatedCharlotteServices } from "@/components/RelatedCharlotteServices"
 
 const PACKAGES = [
   { name: "Standard Interior", price: "Starting at $156", features: ["Full interior vacuum", "Dashboard & console wipe-down", "Door panels & jambs", "Glass cleaning inside", "Light stain treatment"], best: "Regular maintenance \u2014 keeps your cabin fresh and clean" },
-  { name: "Premium Interior", price: "Starting at $268", features: ["Everything in Standard", "Leather conditioning & UV protection", "Steam cleaning all surfaces", "Air vent deep clean", "Odor elimination treatment", "Air freshener"], popular: true, best: "Deep clean \u2014 leather care, steam, and odor removal" },
-  { name: "Elite Interior", price: "Starting at $349", features: ["Everything in Premium", "GYEON LeatherShield protection", "Fabric & carpet extraction", "Headliner spot cleaning", "Plastic & trim ceramic coating", "Pet hair removal"], best: "Total restoration \u2014 brings neglected interiors back to life" },
+  { name: "Interior Add-Ons", popular: false, price: "Add to any interior detail", features: ["Hot water extraction / shampoo, starting at $100", "Pet hair removal, starting at $80", "Steam cleaning, starting at $60", "Targeted stain removal, starting at $45", "Odor / ozone treatment, starting at $45", "GYEON Leather Shield, starting at $175"], best: "Stains, pet hair, odors, and leather protection" },
 ];
 
 const INTERIOR_SERVICES = [
@@ -80,18 +79,16 @@ export function InteriorDetailingCharlottePage() {
                 "@type": "OfferCatalog",
                 "name": "Interior Detailing Packages",
                 "itemListElement": [
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Standard Interior Detail" }, "price": "163", "priceCurrency": "USD" },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Premium Interior Detail" }, "price": "268", "priceCurrency": "USD" },
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Elite Interior Detail" }, "price": "349", "priceCurrency": "USD" }
+                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Standard Interior Detail" }, "price": "163", "priceCurrency": "USD" }
                 ]
               }
             },
             {
               "@type": "FAQPage",
               "mainEntity": [
-                { "@type": "Question", "name": "How much does interior detailing cost in Charlotte NC?", "acceptedAnswer": { "@type": "Answer", "text": "Interior detailing in Charlotte starts at $156 for a Standard Interior (sedan). Premium packages with leather care and steam cleaning start at $268. Elite packages with full extraction and ceramic protection start at $349. Prices vary by vehicle size and condition." }},
-                { "@type": "Question", "name": "What is included in an interior detail?", "acceptedAnswer": { "@type": "Answer", "text": "A standard interior detail includes full vacuum, dashboard and console wipe-down, door panels and jambs, interior glass cleaning, and light stain treatment. Premium adds leather conditioning, steam cleaning, air vent deep clean, and odor elimination. Elite adds GYEON LeatherShield, fabric extraction, headliner cleaning, and ceramic trim protection." }},
-                { "@type": "Question", "name": "Can you remove pet hair and odors from my car?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our Elite Interior package includes professional pet hair removal using specialized tools and compressed air. For odors, we use enzymatic cleaners and ozone treatment to eliminate pet, smoke, mildew, and food odors at the source \u2014 not just mask them." }},
+                { "@type": "Question", "name": "How much does interior detailing cost in Charlotte NC?", "acceptedAnswer": { "@type": "Answer", "text": "Interior detailing in Charlotte starts at $156 for a Standard Interior (sedan), $195 for a small SUV or truck, $233 for a large SUV or truck, and $272 for a van. Add-ons like hot water extraction, pet hair removal, steam cleaning, and GYEON Leather Shield can be added to any interior detail. Pricing depends on vehicle size and condition." }},
+                { "@type": "Question", "name": "What is included in an interior detail?", "acceptedAnswer": { "@type": "Answer", "text": "A Standard Interior includes full vacuum, dashboard and console wipe-down, door panels and jambs, interior glass cleaning, and light stain treatment. You can add hot water extraction, steam cleaning, odor treatment, pet hair removal, or GYEON Leather Shield to any interior detail." }},
+                { "@type": "Question", "name": "Can you remove pet hair and odors from my car?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pet hair removal is an add-on to any interior detail, done with specialized tools and compressed air. For odors, we use enzymatic cleaners and ozone treatment to eliminate pet, smoke, mildew, and food odors at the source, not just mask them." }},
                 { "@type": "Question", "name": "Do you offer mobile interior detailing in Charlotte?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! ProWorx is fully mobile. We bring all equipment, water, and professional-grade products to your home or office anywhere in the Charlotte metro area. Interior details typically take 1.5\u20133 hours depending on vehicle size and package." }},
                 { "@type": "Question", "name": "How often should I get my car interior detailed?", "acceptedAnswer": { "@type": "Answer", "text": "We recommend interior detailing every 4\u20138 weeks for daily drivers, especially in Charlotte\u2019s climate where pollen, humidity, and dust accumulate quickly. Families with kids or pets benefit from more frequent visits. Our maintenance plans start at $59/month." }}
               ]
@@ -194,7 +191,7 @@ export function InteriorDetailingCharlottePage() {
               Transparent pricing. Every package is designed to bring your vehicle's cabin back to like-new condition.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {PACKAGES.map((pkg) => (
               <div key={pkg.name} className={`rounded-2xl bg-card border p-7 flex flex-col relative ${pkg.popular ? "border-gold shadow-lg shadow-gold/10" : "border-border"}`}>
                 {pkg.popular && <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-gold text-gold-foreground text-xs font-bold rounded-full">Most Popular</div>}
@@ -251,9 +248,9 @@ export function InteriorDetailingCharlottePage() {
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-10 text-center">Interior Detailing FAQ \u2014 Charlotte, NC</h2>
             <div className="space-y-6">
               {[
-                { q: "How much does interior detailing cost in Charlotte NC?", a: "Interior detailing in Charlotte starts at $156 for a Standard Interior (sedan). Premium packages with leather conditioning and steam cleaning start at $268. Elite packages with full extraction, GYEON protection, and ceramic trim coating start at $349. Pricing depends on vehicle size and condition \u2014 we offer free quotes." },
-                { q: "What is included in an interior detail?", a: "Our Standard Interior includes full vacuum, dashboard and console wipe-down, door panel and jamb cleaning, interior glass, and light stain treatment. Premium adds leather conditioning, steam cleaning, air vent deep cleaning, and odor elimination. Elite adds GYEON LeatherShield, carpet and fabric extraction, headliner cleaning, and pet hair removal." },
-                { q: "Can you remove tough stains and pet hair?", a: "Absolutely. Our Elite Interior package includes professional-grade hot water extraction for fabric and carpet stains, specialized pet hair removal tools, and enzymatic cleaners for biological stains. We handle coffee, food, ink, pet accidents, mildew, and more. If the stain is above the surface, we can almost always remove it." },
+                { q: "How much does interior detailing cost in Charlotte NC?", a: "Interior detailing in Charlotte starts at $156 for a Standard Interior (sedan), $195 for a small SUV or truck, $233 for a large SUV or truck, and $272 for a van. Add-ons like hot water extraction, pet hair removal, steam cleaning, and GYEON Leather Shield can be added to any interior detail. Pricing depends on vehicle size and condition." },
+                { q: "What is included in an interior detail?", a: "A Standard Interior includes full vacuum, dashboard and console wipe-down, door panels and jambs, interior glass cleaning, and light stain treatment. You can add hot water extraction, steam cleaning, odor treatment, pet hair removal, or GYEON Leather Shield to any interior detail." },
+                { q: "Can you remove tough stains and pet hair?", a: "Absolutely. Hot water extraction for fabric and carpet stains and pet hair removal are add-ons to any interior detail, and we use enzymatic cleaners for biological stains. We handle coffee, food, ink, pet accidents, mildew, and more. If the stain is above the surface, we can almost always remove it." },
                 { q: "Do you offer mobile interior detailing in Charlotte?", a: "Yes! ProWorx is fully mobile. We bring all equipment \u2014 water, power, steam cleaner, extractor, and professional products \u2014 directly to your home or office anywhere in the Charlotte metro. Interior details typically take 1.5\u20133 hours depending on vehicle size and package." },
                 { q: "How do you handle leather seats?", a: "We use a multi-step process: gentle pH-balanced cleaner to remove dirt and oils, followed by GYEON LeatherShield conditioning that nourishes and protects the leather with UV resistance. This prevents cracking, fading, and premature aging. We treat every leather surface including the steering wheel and shift knob." },
                 { q: "How often should I get my car interior detailed?", a: "In Charlotte's climate, we recommend every 4\u20138 weeks for daily drivers. Families with kids or pets benefit from biweekly or monthly visits. Our maintenance plans start at $59/month and include regular interior care so your vehicle always feels fresh." },

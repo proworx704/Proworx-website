@@ -9,8 +9,9 @@ import { useSiteConfig } from "@/hooks/useCms";
 import { RelatedCharlotteServices } from "@/components/RelatedCharlotteServices";
 
 const PACKAGES = [
-  { name: "Standard Detail", price: "Starting at $218", features: ["Exterior hand wash & dry", "Tire & wheel cleaning", "Interior vacuum & wipe-down", "Glass cleaning inside & out", "Dashboard & console detail"], best: "Regular maintenance — keeps your car clean and fresh" },
-  { name: "Elite Ceramic Detail", price: "Starting at $596", features: ["Everything in Standard", "Fabric protection & GYEON leather shield", "Ceramic tire dressing", "Plastic & trim ceramic coating", "12-month ceramic wax"], popular: true, best: "Ultimate protection — ceramic shield for the entire vehicle" },
+  { name: "Standard Inside & Out", price: "Starting at $218", popular: true, features: ["Exterior hand wash & dry", "Tire & wheel cleaning", "Interior vacuum & wipe-down", "Glass cleaning inside & out", "Dashboard & console detail"], best: "Regular maintenance that keeps your car clean and fresh" },
+  { name: "Interior Only", price: "Starting at $156", features: ["Full interior vacuum", "Dashboard & console wipe-down", "Door panels & jambs", "Interior glass cleaning", "Light stain treatment"], best: "A fresh, clean cabin when the outside is in good shape" },
+  { name: "Exterior Only", price: "Starting at $104", features: ["Hand wash with foam pre-treatment", "Wheels & tires cleaned and dressed", "Exterior glass cleaned", "Light spray wax"], best: "A quick, professional exterior refresh" },
 ];
 
 const SERVICE_AREAS = [
@@ -74,9 +75,9 @@ export function MobileDetailingCharlottePage() {
             {
               "@type": "FAQPage",
               "mainEntity": [
-                { "@type": "Question", "name": "How much does mobile detailing cost in Charlotte?", "acceptedAnswer": { "@type": "Answer", "text": "Mobile detailing in Charlotte starts at $218 for a Standard Detail (sedan, full inside & out) up to $760 for an Elite Ceramic Detail (van). We offer Standard and Ceramic tiers with add-on options. SUVs and trucks are priced by size. ProWorx offers free quotes based on your vehicle's size and condition." }},
+                { "@type": "Question", "name": "How much does mobile detailing cost in Charlotte?", "acceptedAnswer": { "@type": "Answer", "text": "Mobile detailing in Charlotte starts at $218 for a Standard Inside & Out detail (sedan) and $327 for a van. Interior Only starts at $156 and Exterior Only starts at $104, and add-ons are available on every package. Pricing depends on vehicle size and condition. ProWorx offers free quotes, so call or book online." }},
                 { "@type": "Question", "name": "Do you bring your own water and supplies?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! ProWorx is a fully self-contained mobile detailing unit. We bring our own water, power, professional-grade products, and equipment. All we need is access to your vehicle and a parking spot. We're 100% eco-friendly with water reclamation." }},
-                { "@type": "Question", "name": "How long does a mobile detail take?", "acceptedAnswer": { "@type": "Answer", "text": "A Standard Detail takes 1.5–4 hours and an Elite Ceramic Detail takes 5–7 hours depending on vehicle size and condition. Add-ons increase time accordingly. We work by appointment only to ensure dedicated attention to your vehicle." }},
+                { "@type": "Question", "name": "How long does a mobile detail take?", "acceptedAnswer": { "@type": "Answer", "text": "A Standard Inside & Out takes about 3 to 4.5 hours depending on vehicle size and condition. Interior Only takes about 2 to 3.5 hours and Exterior Only about 1 hour 15 minutes to 1 hour 45 minutes. Add-ons increase time accordingly. We work by appointment only so your vehicle gets dedicated, unrushed attention." }},
                 { "@type": "Question", "name": "What areas in Charlotte do you service?", "acceptedAnswer": { "@type": "Answer", "text": "We're based in Waxhaw and service all of Charlotte and surrounding areas including Ballantyne, SouthPark, Myers Park, Uptown, Dilworth, South End, Weddington, Marvin, Indian Trail, Fort Mill SC, and Tega Cay SC. Most Charlotte locations are within 20-35 minutes." }}
               ]
             }
@@ -149,7 +150,7 @@ export function MobileDetailingCharlottePage() {
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Mobile Detailing Packages</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Three tiers to fit every need and budget. All packages include full exterior and interior service.
+              Full inside and out, interior only, or exterior only. Every package comes to your home or office.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -238,9 +239,9 @@ export function MobileDetailingCharlottePage() {
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-10 text-center">Mobile Detailing FAQ — Charlotte, NC</h2>
             <div className="space-y-6">
               {[
-                { q: "How much does mobile detailing cost in Charlotte?", a: "Mobile detailing in Charlotte starts at $218 for a Standard Detail (sedan, full inside & out) up to $760 for an Elite Ceramic Detail (van). We offer Standard and Ceramic tiers — ceramic packages bundle protection products at 15% off. Final pricing depends on vehicle size and condition. We offer free quotes — call or book online." },
+                { q: "How much does mobile detailing cost in Charlotte?", a: "Mobile detailing in Charlotte starts at $218 for a Standard Inside & Out detail (sedan) and $327 for a van. Interior Only starts at $156 and Exterior Only starts at $104, and add-ons are available on every package. Pricing depends on vehicle size and condition. ProWorx offers free quotes, so call or book online." },
                 { q: "Do you bring your own water and supplies?", a: "Yes! ProWorx is a fully self-contained mobile detailing unit. We bring our own water supply, power, professional-grade products, and all equipment. All we need is access to your vehicle and a parking spot. We're 100% eco-friendly with full water reclamation." },
-                { q: "How long does a mobile detail take?", a: "Standard Detail: 1.5–4 hours depending on vehicle size and service type. Elite Ceramic Detail: 5–7 hours. Add-ons increase time accordingly. We work by appointment only to ensure your vehicle gets dedicated, unrushed attention." },
+                { q: "How long does a mobile detail take?", a: "A Standard Inside & Out takes about 3 to 4.5 hours depending on vehicle size and condition. Interior Only takes about 2 to 3.5 hours and Exterior Only about 1 hour 15 minutes to 1 hour 45 minutes. Add-ons increase time accordingly. We work by appointment only so your vehicle gets dedicated, unrushed attention." },
                 { q: "What areas of Charlotte do you service?", a: "We service all of Charlotte and surrounding areas including Ballantyne, SouthPark, Myers Park, Uptown, Dilworth, South End, Weddington, Marvin, Indian Trail, Fort Mill SC, Tega Cay SC, and Lake Wylie. Most Charlotte locations are 20-35 minutes from our base." },
                 { q: "Can you detail my car at my office?", a: "Absolutely — office details are one of our most popular services. We'll detail your car in the parking lot while you work. Many Charlotte professionals book regular maintenance plans so their car stays perfect without ever taking time out of their day." },
               ].map((faq) => (

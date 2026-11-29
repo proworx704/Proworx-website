@@ -44,7 +44,7 @@ const SERVICES = [
   {
     icon: <Car className="size-6" />,
     title: "Full Detail Packages",
-    description: "Interior and exterior detailing tailored to your vehicle. From standard maintenance to elite full details.",
+    description: "Interior and exterior detailing tailored to your vehicle. Inside and out, interior only, or exterior only, with add-ons to fit.",
     href: "/services",
     image: "/images/ferrari-side.jpg",
     slot: "card-full-detail",

@@ -30,11 +30,11 @@ export function MobileDetailingCostPage() {
             {
               "@type": "FAQPage",
               "mainEntity": [
-                { "@type": "Question", "name": "How much does mobile detailing cost in Charlotte?", "acceptedAnswer": { "@type": "Answer", "text": "Mobile detailing in Charlotte ranges from $104 for a standard exterior detail (sedan) to $760 for an elite ceramic full inside & out detail (van). ProWorx offers Standard and Ceramic tiers. Standard Inside & Out starts at $218 and Elite Inside & Out — Ceramic starts at $596 for sedans. Add-ons are available on all packages. Pricing varies by vehicle size." }},
-                { "@type": "Question", "name": "How much does an interior detail cost?", "acceptedAnswer": { "@type": "Answer", "text": "Interior detailing starts at $156 for a Standard Interior (sedan) which includes full vacuum, surface wipe-down, and interior glass cleaning. Ceramic Interior starts at $300 and adds fabric protection and GYEON leather shield at 15% off. Add-ons like shampooing, steam cleaning, and pet hair removal are available on any package." }},
+                { "@type": "Question", "name": "How much does mobile detailing cost in Charlotte?", "acceptedAnswer": { "@type": "Answer", "text": "Mobile detailing in Charlotte starts at $104 for a Standard Exterior (sedan), $156 for a Standard Interior (sedan), and $218 for a Standard Inside & Out (sedan), up to $327 for an Inside & Out on a van. Add-ons are available on all packages. Pricing varies by vehicle size." }},
+                { "@type": "Question", "name": "How much does an interior detail cost?", "acceptedAnswer": { "@type": "Answer", "text": "Interior detailing starts at $156 for a Standard Interior (sedan), which includes full vacuum, surface wipe-down, and interior glass cleaning. Add-ons like shampooing, steam cleaning, pet hair removal, and GYEON Leather Shield are available on any package." }},
                 { "@type": "Question", "name": "Is mobile detailing more expensive than going to a shop?", "acceptedAnswer": { "@type": "Answer", "text": "Not necessarily. Mobile detailing saves you the time and hassle of driving to a shop and waiting. ProWorx brings professional-grade equipment and products directly to your location. Our pricing is competitive with Charlotte-area detail shops, plus you get the convenience of service at your home or office." }},
                 { "@type": "Question", "name": "Do I need to tip my mobile detailer?", "acceptedAnswer": { "@type": "Answer", "text": "Tipping is not required but always appreciated. If you're happy with the service, 15-20% is a common tip for auto detailing services. You can also leave a Google review — that helps us just as much!" }},
-                { "@type": "Question", "name": "What factors affect detailing cost?", "acceptedAnswer": { "@type": "Answer", "text": "The main factors are: (1) Vehicle size — sedans cost less than SUVs, trucks, and vans. (2) Service tier — Standard or Ceramic. (3) Vehicle condition — heavily soiled or neglected vehicles may require additional time. (4) Add-on services like hot water extraction (starting at $100), ceramic wax, or pet hair removal. (5) Your location: since we come to you, your final price includes the drive to your address and the local sales tax." }},
+                { "@type": "Question", "name": "What factors affect detailing cost?", "acceptedAnswer": { "@type": "Answer", "text": "The main factors are: (1) Vehicle size: sedans cost less than SUVs, trucks, and vans. (2) Service type: Inside & Out, Interior Only, or Exterior Only. (3) Vehicle condition — heavily soiled or neglected vehicles may require additional time. (4) Add-on services like hot water extraction (starting at $100), ceramic wax, or pet hair removal. (5) Your location: since we come to you, your final price includes the drive to your address and the local sales tax." }},
                 { "@type": "Question", "name": "Does ProWorx charge extra for large vehicles?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, pricing scales by vehicle size. For example, Standard Inside & Out starts at $218 (sedan), $254 (small SUV/truck), $291 (large SUV/truck), and $327 (van). This reflects the additional time and materials needed for larger vehicles." }}
               ]
             }
@@ -79,12 +79,11 @@ export function MobileDetailingCostPage() {
               Sedan pricing shown. SUVs, trucks, and vans are priced slightly higher to account for additional time and materials.
             </p>
           </div>
-          <div className="max-w-4xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="max-w-4xl mx-auto grid sm:grid-cols-3 gap-5">
             {[
               { label: "Exterior Detail", from: "$104", time: "1 hr 15 min", tier: "Standard" },
               { label: "Interior Detail", from: "$156", time: "2 hrs", tier: "Standard" },
               { label: "Full Inside & Out", from: "$218", time: "3 hrs", tier: "Standard" },
-              { label: "Elite Ceramic I&O", from: "$596", time: "6 hr 15 min", tier: "Ceramic" },
             ].map((item) => (
               <div key={item.label} className="rounded-2xl bg-card border border-border p-6 text-center hover:border-gold/30 transition-colors">
                 <p className="text-xs font-semibold text-gold uppercase tracking-widest mb-2">{item.tier}</p>
@@ -116,20 +115,18 @@ export function MobileDetailingCostPage() {
                       <tr className="border-b border-border bg-muted/50">
                         <th className="text-left p-4 font-bold">Vehicle Size</th>
                         <th className="text-left p-4 font-bold">Standard</th>
-                        <th className="text-left p-4 font-bold">Elite Ceramic</th>
                       </tr>
                     </thead>
                     <tbody>
                       {[
-                        { size: "Sedan", standard: "$218", ceramic: "$596" },
-                        { size: "Small SUV / Small Truck", standard: "$254", ceramic: "$651" },
-                        { size: "Large SUV / Off-Road Truck", standard: "$291", ceramic: "$706" },
-                        { size: "Van", standard: "$327", ceramic: "$760" },
+                        { size: "Sedan", standard: "$218" },
+                        { size: "Small SUV / Small Truck", standard: "$254" },
+                        { size: "Large SUV / Off-Road Truck", standard: "$291" },
+                        { size: "Van", standard: "$327" },
                       ].map((row) => (
                         <tr key={row.size} className="border-b border-border/50">
                           <td className="p-4 font-medium">{row.size}</td>
                           <td className="p-4 text-muted-foreground"><PriceLabel price={row.standard} /></td>
-                          <td className="p-4 font-semibold text-gold"><PriceLabel price={row.ceramic} /></td>
                         </tr>
                       ))}
                     </tbody>
@@ -151,20 +148,18 @@ export function MobileDetailingCostPage() {
                       <tr className="border-b border-border bg-muted/50">
                         <th className="text-left p-4 font-bold">Vehicle Size</th>
                         <th className="text-left p-4 font-bold">Standard</th>
-                        <th className="text-left p-4 font-bold">Ceramic</th>
                       </tr>
                     </thead>
                     <tbody>
                       {[
-                        { size: "Sedan", standard: "$156", ceramic: "$333" },
-                        { size: "Small SUV / Small Truck", standard: "$195", ceramic: "$336" },
-                        { size: "Large SUV / Off-Road Truck", standard: "$233", ceramic: "$386" },
-                        { size: "Van", standard: "$272", ceramic: "$436" },
+                        { size: "Sedan", standard: "$156" },
+                        { size: "Small SUV / Small Truck", standard: "$195" },
+                        { size: "Large SUV / Off-Road Truck", standard: "$233" },
+                        { size: "Van", standard: "$272" },
                       ].map((row) => (
                         <tr key={row.size} className="border-b border-border/50">
                           <td className="p-4 font-medium">{row.size}</td>
                           <td className="p-4 text-muted-foreground"><PriceLabel price={row.standard} /></td>
-                          <td className="p-4 font-semibold text-gold"><PriceLabel price={row.ceramic} /></td>
                         </tr>
                       ))}
                     </tbody>
@@ -186,19 +181,17 @@ export function MobileDetailingCostPage() {
                       <tr className="border-b border-border bg-muted/50">
                         <th className="text-left p-4 font-bold">Vehicle Size</th>
                         <th className="text-left p-4 font-bold">Standard</th>
-                        <th className="text-left p-4 font-bold">Ceramic</th>
                       </tr>
                     </thead>
                     <tbody>
                       {[
-                        { size: "Sedan", standard: "$104", ceramic: "$368" },
-                        { size: "Small SUV / Small Truck", standard: "$125", ceramic: "$388" },
-                        { size: "Large SUV / Truck / Van", standard: "$146", ceramic: "$433" },
+                        { size: "Sedan", standard: "$104" },
+                        { size: "Small SUV / Small Truck", standard: "$125" },
+                        { size: "Large SUV / Truck / Van", standard: "$146" },
                       ].map((row) => (
                         <tr key={row.size} className="border-b border-border/50">
                           <td className="p-4 font-medium">{row.size}</td>
                           <td className="p-4 text-muted-foreground"><PriceLabel price={row.standard} /></td>
-                          <td className="p-4 font-semibold text-gold"><PriceLabel price={row.ceramic} /></td>
                         </tr>
                       ))}
                     </tbody>
@@ -243,7 +236,7 @@ export function MobileDetailingCostPage() {
               <div className="space-y-4">
                 {[
                   { title: "Vehicle Size", desc: "Sedans are the base price. SUVs, trucks, and vans require more time and materials, so pricing increases by $25–$115 depending on the service." },
-                  { title: "Service Tier", desc: "Standard covers the essentials. Ceramic packages add ceramic protection products (fabric guard, leather shield, ceramic wax, trim ceramic) bundled at 15% off. Add-ons like shampooing, steam cleaning, and clay bar are available on any package." },
+                  { title: "Service Type", desc: "Choose Inside & Out, Interior Only, or Exterior Only. Add-ons like shampooing, steam cleaning, leather protection, and ceramic wax are available on any package." },
                   { title: "Vehicle Condition", desc: "Heavily soiled, pet hair, or neglected interiors may require extra time, charged at the base hourly rate. We'll always discuss this before starting." },
                   { title: "Add-On Services", desc: "Hot water extraction (starting at $100), ceramic add-ons, headlight restoration, and other enhancements can be added to any base package." },
                   { title: "Your Location", desc: "We come to you, so your final price includes the drive time to your address and the sales tax for where the work is done. You always see your exact price before you confirm your booking." },
