@@ -18,10 +18,10 @@ const NEIGHBORHOODS = [
 ];
 
 const SERVICES_OVERVIEW = [
-  { name: "Full Detail (Inside & Out)", price: "Starting at $218", desc: "Complete interior + exterior detail with spray wax protection." },
+  { name: "Full Detail (Inside & Out)", price: "Starting at $194", desc: "Complete interior + exterior detail with spray wax protection." },
   { name: "Maintenance Plans", price: "Starting at $63/month", desc: "Recurring Inside & Out or Exterior care on a set schedule, right at your door." },
   { name: "Exterior Detail", price: "Starting at $104", desc: "Hand wash, wheel cleaning, tire dressing & spray wax." },
-  { name: "Interior Detail", price: "Starting at $156", desc: "Full vacuum, surface wipe-down, glass cleaning & stain treatment." },
+  { name: "Interior Detail", price: "Starting at $140", desc: "Full vacuum, surface wipe-down, glass cleaning & stain treatment." },
   { name: "Ceramic Coating", price: "Starting at $499", desc: "GYEON certified 1-year, 3-year & lifetime ceramic coating packages." },
   { name: "Paint Correction", price: "Starting at $618", desc: "Swirl removal, scratch repair & oxidation correction." },
 ];
@@ -89,7 +89,7 @@ export function MatthewsDetailingPage() {
               "@type": "FAQPage",
               "mainEntity": [
                 { "@type": "Question", "name": "Does ProWorx serve Matthews, NC?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! ProWorx Mobile Detailing serves all of Matthews and surrounding areas including Indian Trail, Stallings, Mint Hill, Idlewild, and Hemby Bridge. We bring our fully equipped mobile setup directly to your home or office." }},
-                { "@type": "Question", "name": "How much does mobile detailing cost in Matthews?", "acceptedAnswer": { "@type": "Answer", "text": "Standard Inside & Out detailing starts at $218 for sedans. Exterior-only starts at $104 and interior-only starts at $156. Maintenance plans start at $63/month. Ceramic coating packages range from $499 to $2,199+." }},
+                { "@type": "Question", "name": "How much does mobile detailing cost in Matthews?", "acceptedAnswer": { "@type": "Answer", "text": "Standard Inside & Out detailing starts at $194 for sedans. Exterior-only starts at $104 and interior-only starts at $140. Maintenance plans start at $63/month. Ceramic coating packages range from $499 to $2,199+." }},
                 { "@type": "Question", "name": "Can I get ceramic coating in Matthews, NC?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. ProWorx is a certified GYEON and IGL ceramic coating installer. We offer 1-year ($499+), 3-year ($749+), 5-year class ($1,149+), and lifetime GYEON Infinite packages ($1,799+/$2,199+) with manufacturer warranties." }},
                 { "@type": "Question", "name": "How far is ProWorx from Matthews?", "acceptedAnswer": { "@type": "Answer", "text": "We're based in Waxhaw, NC \u2014 just 15\u201320 minutes from Matthews. As a mobile service, we come to your location with everything we need. No trip to the shop required!" }}
               ]

@@ -9,13 +9,13 @@ import { useSiteConfig } from "@/hooks/useCms";
 import { RelatedCharlotteServices } from "@/components/RelatedCharlotteServices";
 
 const PACKAGES = [
-  { name: "Standard Inside & Out", price: "Starting at $218", popular: true, features: ["Exterior hand wash & dry", "Tire & wheel cleaning", "Interior vacuum & wipe-down", "Glass cleaning inside & out", "Dashboard & console detail"], best: "Regular maintenance that keeps your vehicle clean and fresh" },
-  { name: "Interior Only", price: "Starting at $156", features: ["Full interior vacuum", "Dashboard & console wipe-down", "Door panels & jambs", "Interior glass cleaning", "Light stain treatment"], best: "A fresh, clean cabin when the outside is in good shape" },
+  { name: "Standard Inside & Out", price: "Starting at $194", popular: true, features: ["Exterior hand wash & dry", "Tire & wheel cleaning", "Interior vacuum & wipe-down", "Glass cleaning inside & out", "Dashboard & console detail"], best: "Regular maintenance that keeps your vehicle clean and fresh" },
+  { name: "Interior Only", price: "Starting at $140", features: ["Full interior vacuum", "Dashboard & console wipe-down", "Door panels & jambs", "Interior glass cleaning", "Light stain treatment"], best: "A fresh, clean cabin when the outside is in good shape" },
   { name: "Exterior Only", price: "Starting at $104", features: ["Hand wash with foam pre-treatment", "Wheels & tires cleaned and dressed", "Exterior glass cleaned", "Light spray wax"], best: "A quick, professional exterior refresh" },
 ];
 
 const SERVICES = [
-  { icon: <Car className="size-5" />, title: "Full Detailing", desc: "Complete interior & exterior detail packages starting at $218", link: "/services" },
+  { icon: <Car className="size-5" />, title: "Full Detailing", desc: "Complete interior & exterior detail packages starting at $194", link: "/services" },
   { icon: <Shield className="size-5" />, title: "Ceramic Coating", desc: "GYEON & IGL certified — 1-year to lifetime paint protection starting at $499", link: "/ceramic-coating-charlotte-nc" },
   { icon: <Sparkles className="size-5" />, title: "Paint Correction", desc: "Multi-stage machine polishing — remove swirls, scratches & oxidation", link: "/paint-correction-charlotte-nc" },
   { icon: <Clock className="size-5" />, title: "Maintenance Plans", desc: "Biweekly, monthly, or quarterly subscription detailing starting at $59/mo", link: "/maintenance" },
@@ -83,7 +83,7 @@ export function AutoDetailingCharlottePage() {
                 "@type": "OfferCatalog",
                 "name": "Auto Detailing Services",
                 "itemListElement": [
-                  { "@type": "OfferCatalog", "name": "Auto Detailing", "itemListElement": [{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Standard Auto Detail" }, "price": "218", "priceCurrency": "USD" }] },
+                  { "@type": "OfferCatalog", "name": "Auto Detailing", "itemListElement": [{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Standard Auto Detail" }, "price": "194", "priceCurrency": "USD" }] },
                   { "@type": "OfferCatalog", "name": "Ceramic Coating", "itemListElement": [{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "1-Year Ceramic Coating" }, "price": "499", "priceCurrency": "USD" }] },
                   { "@type": "OfferCatalog", "name": "Paint Correction", "itemListElement": [{ "@type": "Offer", "itemOffered": { "@type": "Service", "name": "1-Step Enhancement Polish" }, "price": "350", "priceCurrency": "USD" }] }
                 ]
@@ -96,7 +96,7 @@ export function AutoDetailingCharlottePage() {
             {
               "@type": "FAQPage",
               "mainEntity": [
-                { "@type": "Question", "name": "How much does auto detailing cost in Charlotte NC?", "acceptedAnswer": { "@type": "Answer", "text": "Auto detailing in Charlotte starts at $218 for a Standard Inside & Out detail (sedan) and $327 for a van. Interior Only starts at $156 and Exterior Only starts at $104, and add-ons are available on every package. Pricing depends on vehicle size and condition. ProWorx offers free quotes, so call or book online." }},
+                { "@type": "Question", "name": "How much does auto detailing cost in Charlotte NC?", "acceptedAnswer": { "@type": "Answer", "text": "Auto detailing in Charlotte starts at $194 for a Standard Inside & Out detail (sedan) and $291 for a van. Interior Only starts at $140 and Exterior Only starts at $104, and add-ons are available on every package. Pricing depends on vehicle size and condition. ProWorx offers free quotes, so call or book online." }},
                 { "@type": "Question", "name": "What's included in a full auto detail?", "acceptedAnswer": { "@type": "Answer", "text": "A full auto detail at ProWorx includes exterior hand wash and dry, tire and wheel cleaning, interior vacuum and wipe-down, glass cleaning inside and out, dashboard and console detail. Ceramic packages add fabric protection, leather shield, ceramic tire dressing, trim coating, and 12-month ceramic wax." }},
                 { "@type": "Question", "name": "Do you offer mobile auto detailing in Charlotte?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! ProWorx is a fully mobile auto detailing service. We bring everything — water, power, professional-grade products, and equipment — directly to your home or office anywhere in the Charlotte metro area. We also offer drop-off for services like ceramic coating and paint correction." }},
                 { "@type": "Question", "name": "How often should I get my car detailed in Charlotte?", "acceptedAnswer": { "@type": "Answer", "text": "In Charlotte's climate with pollen, humidity, and road debris, we recommend a full auto detail every 4-8 weeks. For ceramic-coated vehicles, every 8-12 weeks is sufficient. ProWorx offers maintenance plans starting at $59/month so you never have to think about scheduling." }},
@@ -264,7 +264,7 @@ export function AutoDetailingCharlottePage() {
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-10 text-center">Auto Detailing FAQ — Charlotte, NC</h2>
             <div className="space-y-6">
               {[
-                { q: "How much does auto detailing cost in Charlotte NC?", a: "Auto detailing in Charlotte starts at $218 for a Standard Inside & Out detail (sedan) and $327 for a van. Interior Only starts at $156 and Exterior Only starts at $104, and add-ons are available on every package. Pricing depends on vehicle size and condition. ProWorx offers free quotes, so call or book online." },
+                { q: "How much does auto detailing cost in Charlotte NC?", a: "Auto detailing in Charlotte starts at $194 for a Standard Inside & Out detail (sedan) and $291 for a van. Interior Only starts at $140 and Exterior Only starts at $104, and add-ons are available on every package. Pricing depends on vehicle size and condition. ProWorx offers free quotes, so call or book online." },
                 { q: "What's included in a full auto detail?", a: "A full auto detail includes exterior hand wash and dry, clay bar decontamination, tire & wheel deep cleaning, full interior vacuum and wipe-down, leather/vinyl conditioning, glass cleaning inside and out, dashboard & console detailing, and door jamb cleaning. Ceramic packages add fabric protection, GYEON leather shield, ceramic tire dressing, trim coating, and a 12-month ceramic wax layer." },
                 { q: "Do you offer mobile auto detailing in Charlotte?", a: "Yes! ProWorx is a fully mobile auto detailing service. We bring our own water, power, and professional-grade products to your home or office anywhere in the Charlotte metro. We're fully self-contained and eco-friendly. We also offer drop-off service for ceramic coating and paint correction." },
                 { q: "How often should I get my car detailed?", a: "In Charlotte's climate — with heavy pollen season, summer humidity, and road debris — we recommend a full auto detail every 4-8 weeks for unprotected vehicles. Ceramic-coated vehicles can go 8-12 weeks between details. Our maintenance plans start at $59/month and take the guesswork out of scheduling." },
