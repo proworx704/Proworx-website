@@ -9,7 +9,7 @@ import { useSiteConfig } from "@/hooks/useCms";
 import { RelatedCharlotteServices } from "@/components/RelatedCharlotteServices";
 
 const PACKAGES = [
-  { name: "Standard Interior", price: "Starting at $156", features: ["Full interior vacuum", "Dashboard & console wipe-down", "Door panels & jambs", "Glass cleaning inside", "Light stain treatment"], best: "Regular maintenance \u2014 keeps your cabin fresh and clean" },
+  { name: "Standard Interior", price: "Starting at $140", features: ["Full interior vacuum", "Dashboard & console wipe-down", "Door panels & jambs", "Glass cleaning inside", "Light stain treatment"], best: "Regular maintenance \u2014 keeps your cabin fresh and clean" },
   { name: "Interior Add-Ons", popular: false, price: "Add to any interior detail", features: ["Hot water extraction / shampoo, starting at $100", "Pet hair removal, starting at $80", "Steam cleaning, starting at $60", "Targeted stain removal, starting at $45", "Odor / ozone treatment, starting at $45", "GYEON Leather Shield, starting at $175"], best: "Stains, pet hair, odors, and leather protection" },
 ];
 
@@ -79,14 +79,14 @@ export function InteriorDetailingCharlottePage() {
                 "@type": "OfferCatalog",
                 "name": "Interior Detailing Packages",
                 "itemListElement": [
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Standard Interior Detail" }, "price": "163", "priceCurrency": "USD" }
+                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Standard Interior Detail" }, "price": "140", "priceCurrency": "USD" }
                 ]
               }
             },
             {
               "@type": "FAQPage",
               "mainEntity": [
-                { "@type": "Question", "name": "How much does interior detailing cost in Charlotte NC?", "acceptedAnswer": { "@type": "Answer", "text": "Interior detailing in Charlotte starts at $156 for a Standard Interior (sedan), $195 for a small SUV or truck, $233 for a large SUV or truck, and $272 for a van. Add-ons like hot water extraction, pet hair removal, steam cleaning, and GYEON Leather Shield can be added to any interior detail. Pricing depends on vehicle size and condition." }},
+                { "@type": "Question", "name": "How much does interior detailing cost in Charlotte NC?", "acceptedAnswer": { "@type": "Answer", "text": "Interior detailing in Charlotte starts at $140 for a Standard Interior (sedan), $175 for a small SUV or truck, $210 for a large SUV or truck, and $245 for a van. Add-ons like hot water extraction, pet hair removal, steam cleaning, and GYEON Leather Shield can be added to any interior detail. Pricing depends on vehicle size and condition." }},
                 { "@type": "Question", "name": "What is included in an interior detail?", "acceptedAnswer": { "@type": "Answer", "text": "A Standard Interior includes full vacuum, dashboard and console wipe-down, door panels and jambs, interior glass cleaning, and light stain treatment. You can add hot water extraction, steam cleaning, odor treatment, pet hair removal, or GYEON Leather Shield to any interior detail." }},
                 { "@type": "Question", "name": "Can you remove pet hair and odors from my car?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pet hair removal is an add-on to any interior detail, done with specialized tools and compressed air. For odors, we use enzymatic cleaners and ozone treatment to eliminate pet, smoke, mildew, and food odors at the source, not just mask them." }},
                 { "@type": "Question", "name": "Do you offer mobile interior detailing in Charlotte?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! ProWorx is fully mobile. We bring all equipment, water, and professional-grade products to your home or office anywhere in the Charlotte metro area. Interior details typically take 1.5\u20133 hours depending on vehicle size and package." }},
@@ -248,7 +248,7 @@ export function InteriorDetailingCharlottePage() {
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-10 text-center">Interior Detailing FAQ \u2014 Charlotte, NC</h2>
             <div className="space-y-6">
               {[
-                { q: "How much does interior detailing cost in Charlotte NC?", a: "Interior detailing in Charlotte starts at $156 for a Standard Interior (sedan), $195 for a small SUV or truck, $233 for a large SUV or truck, and $272 for a van. Add-ons like hot water extraction, pet hair removal, steam cleaning, and GYEON Leather Shield can be added to any interior detail. Pricing depends on vehicle size and condition." },
+                { q: "How much does interior detailing cost in Charlotte NC?", a: "Interior detailing in Charlotte starts at $140 for a Standard Interior (sedan), $175 for a small SUV or truck, $210 for a large SUV or truck, and $245 for a van. Add-ons like hot water extraction, pet hair removal, steam cleaning, and GYEON Leather Shield can be added to any interior detail. Pricing depends on vehicle size and condition." },
                 { q: "What is included in an interior detail?", a: "A Standard Interior includes full vacuum, dashboard and console wipe-down, door panels and jambs, interior glass cleaning, and light stain treatment. You can add hot water extraction, steam cleaning, odor treatment, pet hair removal, or GYEON Leather Shield to any interior detail." },
                 { q: "Can you remove tough stains and pet hair?", a: "Absolutely. Hot water extraction for fabric and carpet stains and pet hair removal are add-ons to any interior detail, and we use enzymatic cleaners for biological stains. We handle coffee, food, ink, pet accidents, mildew, and more. If the stain is above the surface, we can almost always remove it." },
                 { q: "Do you offer mobile interior detailing in Charlotte?", a: "Yes! ProWorx is fully mobile. We bring all equipment \u2014 water, power, steam cleaner, extractor, and professional products \u2014 directly to your home or office anywhere in the Charlotte metro. Interior details typically take 1.5\u20133 hours depending on vehicle size and package." },
