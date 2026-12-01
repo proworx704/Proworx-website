@@ -80,7 +80,7 @@ export function ExteriorDetailingCharlottePage() {
                 "@type": "OfferCatalog",
                 "name": "Exterior Detailing Packages",
                 "itemListElement": [
-                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Standard Exterior Detail" }, "price": "138", "priceCurrency": "USD" },
+                  { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Standard Exterior Detail" }, "price": "104", "priceCurrency": "USD" },
                   { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Premium Exterior Detail" }, "price": "210", "priceCurrency": "USD" },
                   { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Elite Exterior Detail" }, "price": "499", "priceCurrency": "USD" }
                 ]

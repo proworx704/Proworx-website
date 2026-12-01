@@ -234,10 +234,10 @@ export function MenuPage() {
                 "Light spray wax & tire shine",
               ]}
               prices={[
-                { label: "Sedan", duration: "3h", price: "$218" },
-                { label: "Sm SUV/Truck", duration: "3h 30m", price: "$254" },
-                { label: "Lg SUV/Truck", duration: "4h", price: "$291" },
-                { label: "Van", duration: "4h 30m", price: "$327" },
+                { label: "Sedan", duration: "3h", price: "$194" },
+                { label: "Sm SUV/Truck", duration: "3h 30m", price: "$226" },
+                { label: "Lg SUV/Truck", duration: "4h", price: "$259" },
+                { label: "Van", duration: "4h 30m", price: "$291" },
               ]}
               bookHref={bookStdIO}
             />
@@ -268,10 +268,10 @@ export function MenuPage() {
                 "Light stain treatment (as applicable)",
               ]}
               prices={[
-                { label: "Sedan", duration: "2h", price: "$156" },
-                { label: "Sm SUV/Truck", duration: "2h 30m", price: "$195" },
-                { label: "Lg SUV/Truck", duration: "3h", price: "$233" },
-                { label: "Van", duration: "3h 30m", price: "$272" },
+                { label: "Sedan", duration: "2h", price: "$140" },
+                { label: "Sm SUV/Truck", duration: "2h 30m", price: "$175" },
+                { label: "Lg SUV/Truck", duration: "3h", price: "$210" },
+                { label: "Van", duration: "3h 30m", price: "$245" },
               ]}
               bookHref={bookStdInt}
             />
@@ -301,8 +301,8 @@ export function MenuPage() {
               ]}
               prices={[
                 { label: "Sedan", duration: "1h 15m", price: "$104" },
-                { label: "Sm SUV/Truck", duration: "1h 30m", price: "$125" },
-                { label: "Lg SUV/Truck/Van", duration: "1h 45m", price: "$146" },
+                { label: "Sm SUV/Truck", duration: "1h 30m", price: "$126" },
+                { label: "Lg SUV/Truck/Van", duration: "1h 45m", price: "$149" },
               ]}
               bookHref={bookStdExt}
             />
