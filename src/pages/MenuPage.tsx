@@ -235,10 +235,10 @@ export function MenuPage() {
                 "Light spray wax & tire shine",
               ]}
               prices={[
-                { label: "Sedan", duration: "3h", price: "$194" },
-                { label: "Sm SUV/Truck", duration: "3h 30m", price: "$226" },
-                { label: "Lg SUV/Truck", duration: "4h", price: "$259" },
-                { label: "Van", duration: "4h 30m", price: "$291" },
+                { label: "Sedan", duration: "3h", price: "$@@io.sedan@@" },
+                { label: "Sm SUV/Truck", duration: "3h 30m", price: "$@@io.suv@@" },
+                { label: "Lg SUV/Truck", duration: "4h", price: "$@@io.xl@@" },
+                { label: "Van", duration: "4h 30m", price: "$@@io.van@@" },
               ]}
               bookHref={bookStdIO}
             />
@@ -270,10 +270,10 @@ export function MenuPage() {
                 "Light stain treatment (as applicable)",
               ]}
               prices={[
-                { label: "Sedan", duration: "2h", price: "$140" },
-                { label: "Sm SUV/Truck", duration: "2h 30m", price: "$175" },
-                { label: "Lg SUV/Truck", duration: "3h", price: "$210" },
-                { label: "Van", duration: "3h 30m", price: "$245" },
+                { label: "Sedan", duration: "2h", price: "$@@int.sedan@@" },
+                { label: "Sm SUV/Truck", duration: "2h 30m", price: "$@@int.suv@@" },
+                { label: "Lg SUV/Truck", duration: "3h", price: "$@@int.xl@@" },
+                { label: "Van", duration: "3h 30m", price: "$@@int.van@@" },
               ]}
               bookHref={bookStdInt}
             />
@@ -303,9 +303,9 @@ export function MenuPage() {
                 "Light spray wax for shine & short-term protection",
               ]}
               prices={[
-                { label: "Sedan", duration: "1h 15m", price: "$104" },
-                { label: "Sm SUV/Truck", duration: "1h 30m", price: "$126" },
-                { label: "Lg SUV/Truck/Van", duration: "1h 45m", price: "$149" },
+                { label: "Sedan", duration: "1h 15m", price: "$@@ext.sedan@@" },
+                { label: "Sm SUV/Truck", duration: "1h 30m", price: "$@@ext.suv@@" },
+                { label: "Lg SUV/Truck/Van", duration: "1h 45m", price: "$@@ext.xl@@" },
               ]}
               bookHref={bookStdExt}
             />
@@ -343,7 +343,7 @@ export function MenuPage() {
             { name: "Iron Decontamination (Wheels)", price: "$40" },
           ]} />
           <AddOnGroup title="Ceramic Add-Ons" items={[
-            { name: "GYEON Can Coat Pro EVO — Spray Ceramic (12–18 mo)", price: "$149" },
+            { name: "GYEON Can Coat Pro EVO — Spray Ceramic (12–18 mo)", price: "$@@ext.xl@@" },
             { name: "GYEON View — Windshield Ceramic", price: "$120" },
             { name: "Convertible Top Protection", price: "$100" },
             { name: "Fabric Protection / Weather Guard", price: "$80" },
