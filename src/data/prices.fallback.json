@@ -1,0 +1,5 @@
+{
+  "io": { "coupe": 194, "sedan": 194, "suv": 226, "truck": 226, "xl": 259, "van": 291 },
+  "int": { "coupe": 140, "sedan": 140, "suv": 175, "truck": 175, "xl": 210, "van": 245 },
+  "ext": { "coupe": 104, "sedan": 104, "suv": 126, "truck": 126, "xl": 149, "van": 149 }
+}

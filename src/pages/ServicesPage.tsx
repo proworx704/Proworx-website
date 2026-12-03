@@ -47,10 +47,10 @@ const BASE_PACKAGES = [
       "Light spray wax & tire shine",
     ],
     priceTiers: [
-      { label: "Sedan / Coupe", duration: "3 hrs", price: "$194" },
-      { label: "Small SUV / Truck", duration: "3 hr 30 min", price: "$226" },
-      { label: "Large SUV / Off-Road Truck", duration: "4 hrs", price: "$259" },
-      { label: "Van", duration: "4 hr 30 min", price: "$291" },
+      { label: "Sedan / Coupe", duration: "3 hrs", price: "$@@io.sedan@@" },
+      { label: "Small SUV / Truck", duration: "3 hr 30 min", price: "$@@io.suv@@" },
+      { label: "Large SUV / Off-Road Truck", duration: "4 hrs", price: "$@@io.xl@@" },
+      { label: "Van", duration: "4 hr 30 min", price: "$@@io.van@@" },
     ],
     notes: [
       "Pet Hair Fee: Additional time charged at base rate.",
@@ -78,10 +78,10 @@ const BASE_PACKAGES = [
       "Light stain treatment (as applicable)",
     ],
     priceTiers: [
-      { label: "Sedan / Coupe", duration: "2 hrs", price: "$140" },
-      { label: "Small SUV / Truck", duration: "2 hr 30 min", price: "$175" },
-      { label: "Large SUV / Off-Road Truck", duration: "3 hrs", price: "$210" },
-      { label: "Van", duration: "3 hr 30 min", price: "$245" },
+      { label: "Sedan / Coupe", duration: "2 hrs", price: "$@@int.sedan@@" },
+      { label: "Small SUV / Truck", duration: "2 hr 30 min", price: "$@@int.suv@@" },
+      { label: "Large SUV / Off-Road Truck", duration: "3 hrs", price: "$@@int.xl@@" },
+      { label: "Van", duration: "3 hr 30 min", price: "$@@int.van@@" },
     ],
     notes: [
       "Pet Hair Fee: Additional time charged at base rate.",
@@ -106,9 +106,9 @@ const BASE_PACKAGES = [
       "Light spray wax for shine & short-term protection",
     ],
     priceTiers: [
-      { label: "Sedan / Coupe", duration: "1 hr 15 min", price: "$104" },
-      { label: "Small SUV / Truck", duration: "1 hr 30 min", price: "$126" },
-      { label: "Large SUV / Truck / Van", duration: "1 hr 45 min", price: "$149" },
+      { label: "Sedan / Coupe", duration: "1 hr 15 min", price: "$@@ext.sedan@@" },
+      { label: "Small SUV / Truck", duration: "1 hr 30 min", price: "$@@ext.suv@@" },
+      { label: "Large SUV / Truck / Van", duration: "1 hr 45 min", price: "$@@ext.xl@@" },
     ],
     notes: ["Condition: Extra time/cost may apply for neglected vehicles."],
     highlight: false,
@@ -162,7 +162,7 @@ export function ServicesPage() {
                   name: "How much does a full detail cost in Charlotte NC?",
                   acceptedAnswer: {
                     "@type": "Answer",
-                    text: "A full Inside & Out detail starts at $194 for a Sedan and goes up to $291 for a Van. Interior Only starts at $140 and Exterior Only starts at $104. Add-ons like hot water extraction, clay bar, ceramic protection, and headlight restoration are available to customize any package. SUV, truck, and van pricing available on our services page.",
+                    text: "A full Inside & Out detail starts at $@@io.sedan@@ for a Sedan and goes up to $@@io.van@@ for a Van. Interior Only starts at $@@int.sedan@@ and Exterior Only starts at $@@ext.sedan@@. Add-ons like hot water extraction, clay bar, ceramic protection, and headlight restoration are available to customize any package. SUV, truck, and van pricing available on our services page.",
                   },
                 },
                 {

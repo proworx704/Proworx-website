@@ -27,10 +27,10 @@ const PROMO_CHECKOUT_URL = "https://ops.proworxdetailing.com/schedule";
 
 /* ── Vehicle-size pricing ── */
 const VEHICLE_PRICING = [
-  { size: "Sedan", monthly: "$126" },
+  { size: "Sedan", monthly: "$@@ext.suv@@" },
   { size: "Small SUV / Truck", monthly: "$147" },
   { size: "Large SUV / Off-Road", monthly: "$168" },
-  { size: "Van", monthly: "$210" },
+  { size: "Van", monthly: "$@@int.xl@@" },
 ];
 
 /* ── Contract terms ── */

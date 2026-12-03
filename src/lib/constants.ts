@@ -82,10 +82,10 @@ export const SERVICES = {
   ],
   // Ceramic Add-ons
   ceramicAddons: [
-    { name: "GYEON Can Coat Pro EVO — Spray Ceramic (12–18 mo)", description: "Professional spray ceramic coating for quick, durable protection. Add to any detail service.", price: "$149", duration: "20 min" },
+    { name: "GYEON Can Coat Pro EVO — Spray Ceramic (12–18 mo)", description: "Professional spray ceramic coating for quick, durable protection. Add to any detail service.", price: "$@@ext.xl@@", duration: "20 min" },
     { name: "Ceramic Tire Dressing", description: "Long-lasting, deep black finish for tires with UV protection.", price: "$20", duration: "30 min" },
     { name: "Convertible Top Fabric Protection", description: "Hydrophobic treatment for convertible tops.", price: "$100", duration: "30 min" },
-    { name: "GYEON Leather Shield", description: "Ceramic coating for leather to resist dye transfer, staining, and UV fading.", price: "$175", duration: "20 min" },
+    { name: "GYEON Leather Shield", description: "Ceramic coating for leather to resist dye transfer, staining, and UV fading.", price: "$@@int.suv@@", duration: "20 min" },
     { name: "GYEON View (Windshield Ceramic – 12+ mo)", description: "Long-lasting hydrophobic coating for superior rain visibility.", price: "$120", duration: "1 hr 30 min" },
     { name: "GYEON Fabric Coat", description: "Hydrophobic fabric protection for seats and carpets.", price: "$125", duration: "30 min" },
     { name: "Rain Repellent Glass Treatment", description: "Water-beading layer for safer wet driving.", price: "$40", duration: "5 min" },
