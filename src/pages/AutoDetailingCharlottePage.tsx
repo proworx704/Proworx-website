@@ -18,7 +18,7 @@ const SERVICES = [
   { icon: <Car className="size-5" />, title: "Full Detailing", desc: "Complete interior & exterior detail packages starting at $@@io.sedan@@", link: "/services" },
   { icon: <Shield className="size-5" />, title: "Ceramic Coating", desc: "GYEON & IGL certified — 1-year to lifetime paint protection starting at $499", link: "/ceramic-coating-charlotte-nc" },
   { icon: <Sparkles className="size-5" />, title: "Paint Correction", desc: "Multi-stage machine polishing — remove swirls, scratches & oxidation", link: "/paint-correction-charlotte-nc" },
-  { icon: <Clock className="size-5" />, title: "Maintenance Plans", desc: "Biweekly, monthly, or quarterly subscription detailing starting at $72/mo", link: "/maintenance" },
+  { icon: <Clock className="size-5" />, title: "Maintenance Plans", desc: "Monthly or quarterly subscription detailing starting at $72/mo", link: "/maintenance" },
 ];
 
 const SERVICE_AREAS = [

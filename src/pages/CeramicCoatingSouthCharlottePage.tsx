@@ -18,7 +18,7 @@ const SERVICES = [
   { title: "Ceramic Coating", desc: "GYEON & IGL certified. 1-year, 3-year, 5-year and lifetime protection packages", link: "/ceramic-coating" },
   { title: "Paint Correction", desc: "Multi-stage correction to remove swirls, scratches & oxidation", link: "/paint-correction" },
   { title: "Full Detailing", desc: "Standard & Ceramic interior and exterior packages", link: "/services" },
-  { title: "Maintenance Plans", desc: "Biweekly, monthly or quarterly membership plans", link: "/maintenance" },
+  { title: "Maintenance Plans", desc: "Monthly or quarterly membership plans", link: "/maintenance" },
 ];
 
 const NEARBY = [

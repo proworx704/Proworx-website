@@ -264,10 +264,9 @@ export function MobileDetailingCostPage() {
             <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
               Get regular detailing at a lower per-visit cost. Our membership plans include scheduled monthly visits — cancel anytime.
             </p>
-            <div className="grid sm:grid-cols-3 gap-5 mb-8">
+            <div className="grid sm:grid-cols-2 gap-5 mb-8 max-w-2xl mx-auto">
               {[
                 { name: "Exterior Only", price: "$72", desc: "Monthly hand wash, wheels, tires & exterior windows" },
-                { name: "Interior Only", price: "$99", desc: "Monthly full interior detail with conditioning" },
                 { name: "Full Inside & Out", price: "$170", desc: "Complete detail + ceramic wet-coat protection" },
               ].map((plan) => (
                 <div key={plan.name} className="rounded-2xl bg-card border border-border p-6">
