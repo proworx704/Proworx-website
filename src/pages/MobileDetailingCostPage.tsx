@@ -264,11 +264,10 @@ export function MobileDetailingCostPage() {
             <p className="text-muted-foreground text-lg mb-8 max-w-2xl mx-auto">
               Get regular detailing at a lower per-visit cost. Our membership plans include scheduled monthly visits — cancel anytime.
             </p>
-            <div className="grid sm:grid-cols-3 gap-5 mb-8">
+            <div className="grid sm:grid-cols-2 gap-5 mb-8 max-w-2xl mx-auto">
               {[
-                { name: "Exterior Only", price: "$59", desc: "Monthly hand wash, wheels, tires & exterior windows" },
-                { name: "Interior Only", price: "$99", desc: "Monthly full interior detail with conditioning" },
-                { name: "Full Inside & Out", price: "$159", desc: "Complete detail + ceramic wet-coat protection" },
+                { name: "Exterior Only", price: "$72", desc: "Monthly hand wash, wheels, tires & exterior windows" },
+                { name: "Full Inside & Out", price: "$170", desc: "Complete detail + ceramic wet-coat protection" },
               ].map((plan) => (
                 <div key={plan.name} className="rounded-2xl bg-card border border-border p-6">
                   <h3 className="font-bold text-base mb-1">{plan.name}</h3>
@@ -295,7 +294,7 @@ export function MobileDetailingCostPage() {
                 { q: "Why does my final price depend on my location?", a: "We come to you, so your final price includes the drive time to your address and the sales tax for where the work is done. Most of South Charlotte, Waxhaw, Marvin, Weddington, Ballantyne and Monroe has no extra travel charge. Addresses farther out may include a travel fee. You always see your exact price before you confirm your booking." },
                 { q: "Do I need to provide water or electricity?", a: "Nope! We're fully self-reliant. Our mobile setup includes our own water supply, power, and professional-grade equipment. All you need is a parking spot." },
                 { q: "How do I pay?", a: "We accept all major credit/debit cards, Apple Pay, Google Pay, and cash. Payment is collected at the end of service with an invoice. For larger services like ceramic coating and paint correction, you can also choose Affirm at checkout to pay over time." },
-                { q: "Can I combine services for a discount?", a: "Our Inside & Out packages already bundle interior and exterior at a better value than booking separately. For additional savings, check out our monthly membership plans starting at $59/mo." },
+                { q: "Can I combine services for a discount?", a: "Our Inside & Out packages already bundle interior and exterior at a better value than booking separately. For additional savings, check out our monthly membership plans starting at $72/mo." },
                 { q: "What if my car is really dirty?", a: "No judgment here — we've seen it all! Heavily soiled vehicles may require additional time, which we'll discuss before starting. Pet hair removal and extreme conditions are charged at our base hourly rate. We always provide a clear quote upfront." },
               ].map((faq) => (
                 <div key={faq.q} className="rounded-xl bg-card border border-border p-6">

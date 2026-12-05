@@ -193,7 +193,7 @@ export function MobileDetailingCharlottePage() {
                   { title: "Ceramic Coating", desc: "GYEON & IGL certified — 1-year to lifetime protection starting at $499", link: "/ceramic-coating" },
                   { title: "Paint Correction", desc: "Multi-stage machine polishing to remove swirls & scratches", link: "/paint-correction" },
                   { title: "Boat Detailing", desc: "Full boat detail for Lake Norman & Lake Wylie boats", link: "/boat-detailing" },
-                  { title: "Maintenance Plans", desc: "Biweekly, monthly, or quarterly subscriptions", link: "/maintenance" },
+                  { title: "Maintenance Plans", desc: "Monthly or quarterly subscriptions", link: "/maintenance" },
                 ].map((svc) => (
                   <Link key={svc.title} to={svc.link} className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border hover:border-gold/50 transition-colors">
                     <Car className="size-5 text-gold shrink-0" />
