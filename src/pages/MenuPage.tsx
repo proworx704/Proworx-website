@@ -343,7 +343,7 @@ export function MenuPage() {
             { name: "Iron Decontamination (Wheels)", price: "$40" },
           ]} />
           <AddOnGroup title="Ceramic Add-Ons" items={[
-            { name: "GYEON Can Coat Pro EVO — Spray Ceramic (12–18 mo)", price: "$@@ext.xl@@" },
+            { name: "GYEON Can Coat Pro EVO — Spray Ceramic (12–18 mo)", price: "$149" },
             { name: "GYEON View — Windshield Ceramic", price: "$120" },
             { name: "Convertible Top Protection", price: "$100" },
             { name: "Fabric Protection / Weather Guard", price: "$80" },
