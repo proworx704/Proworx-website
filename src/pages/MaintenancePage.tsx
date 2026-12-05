@@ -20,15 +20,15 @@ type VehicleTier = { key: string; label: string; price: number };
 
 const PLAN_TIERS: Record<SubscriptionPlanType, VehicleTier[]> = {
   "inside-out": [
-    { key: "sedan", label: "Coupes & Sedans", price: 126 },
-    { key: "small-suv", label: "Small SUVs / Crossovers", price: 147 },
-    { key: "large-suv", label: "Large SUVs / Trucks", price: 168 },
-    { key: "van", label: "Vans / Minivans", price: 210 },
+    { key: "sedan", label: "Coupes & Sedans", price: 170 },
+    { key: "small-suv", label: "Small SUVs / Crossovers", price: 212 },
+    { key: "large-suv", label: "Large SUVs / Trucks", price: 255 },
+    { key: "van", label: "Vans / Minivans", price: 255 },
   ],
   exterior: [
-    { key: "sedan", label: "Coupes & Sedans", price: 63 },
-    { key: "small-suv", label: "Small SUVs / Crossovers", price: 95 },
-    { key: "large-suv-van", label: "Large SUVs, Trucks & Vans", price: 126 },
+    { key: "sedan", label: "Coupes & Sedans", price: 72 },
+    { key: "small-suv", label: "Small SUVs / Crossovers", price: 86 },
+    { key: "large-suv-van", label: "Large SUVs, Trucks & Vans", price: 110 },
   ],
 };
 
@@ -87,7 +87,7 @@ export function MaintenancePage() {
     <div className="flex-1 flex flex-col">
       <PageSEO
         title="Detailing Maintenance Plans — Charlotte, NC"
-        description="Monthly detailing plans in Charlotte, NC starting at $63/month. Exterior Only or Full Inside & Out. Mobile service, cancel anytime. Initial detail required to start."
+        description="Monthly detailing plans in Charlotte, NC starting at $72/month. Exterior Only or Full Inside & Out. Mobile service, cancel anytime. Initial detail required to start."
         keywords="monthly car detailing Charlotte NC, car maintenance plan, auto detailing subscription, mobile car wash membership, car detailing membership near me"
         schema={{
           "@context": "https://schema.org",
@@ -102,7 +102,7 @@ export function MaintenancePage() {
             {
               "@type": "FAQPage",
               "mainEntity": [
-                { "@type": "Question", "name": "What are ProWorx maintenance plans?", "acceptedAnswer": { "@type": "Answer", "text": "ProWorx offers two monthly maintenance plans: Exterior Only (starting at $63/month) and Full Inside & Out (starting at $126/month). Both include mobile service and can be canceled anytime. Ceramic-coated vehicles use the same plans — we simply use ceramic-safe products." }},
+                { "@type": "Question", "name": "What are ProWorx maintenance plans?", "acceptedAnswer": { "@type": "Answer", "text": "ProWorx offers two monthly maintenance plans: Exterior Only (starting at $72/month) and Full Inside & Out (starting at $170/month). Both include mobile service and can be canceled anytime. Ceramic-coated vehicles use the same plans — we simply use ceramic-safe products." }},
                 { "@type": "Question", "name": "Can I cancel my maintenance plan anytime?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! All ProWorx maintenance plans have no long-term contracts. Cancel anytime with no penalty. Billing starts the 1st of the month following signup, so you're never charged twice in your first month." }},
                 { "@type": "Question", "name": "Do I need an initial detail before starting a plan?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. An initial standard detail is required before you're eligible for a monthly maintenance plan — it gets the vehicle to a baseline we can maintain. In the same month as your initial cleaning you have the option to join the monthly membership, which is billed on the 1st of the following month. Initial detail results may vary based on vehicle condition; additional labor time can be added if more is needed." }},
                 { "@type": "Question", "name": "How often do you service my vehicle?", "acceptedAnswer": { "@type": "Answer", "text": "Maintenance plans are billed and serviced monthly. We come to your home or office in Charlotte, Waxhaw, and surrounding areas on a recurring monthly schedule." }}
@@ -113,7 +113,7 @@ export function MaintenancePage() {
               "name": "ProWorx Maintenance Plans",
               "provider": { "@type": "LocalBusiness", "name": "ProWorx Mobile Detailing", "url": "https://www.proworxdetailing.com" },
               "areaServed": { "@type": "City", "name": "Charlotte", "addressRegion": "NC" },
-              "description": "Monthly mobile detailing maintenance plans — 2 core services starting at $63/month. Professional hand wash or full inside & out. Ceramic vehicles welcome at the same price.",
+              "description": "Monthly mobile detailing maintenance plans — 2 core services starting at $72/month. Professional hand wash or full inside & out. Ceramic vehicles welcome at the same price.",
               "hasOfferCatalog": {
                 "@type": "OfferCatalog",
                 "name": "Maintenance Plans",

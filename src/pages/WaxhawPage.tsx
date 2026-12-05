@@ -23,7 +23,7 @@ const SERVICES_OVERVIEW = [
   { name: "Exterior Detail", price: "Starting at $@@ext.sedan@@", desc: "Hand wash, wheel cleaning, tire dressing & spray wax." },
   { name: "Interior Detail", price: "Starting at $@@int.sedan@@", desc: "Full vacuum, surface wipe-down, glass cleaning & stain treatment." },
   { name: "Ceramic Coating", price: "Starting at $499", desc: "GYEON certified 1-year, 3-year & lifetime ceramic coating packages." },
-  { name: "Paint Correction", price: "Starting at $618", desc: "Swirl removal, scratch repair & oxidation correction." },
+  { name: "Paint Correction", price: "Starting at $684", desc: "Swirl removal, scratch repair & oxidation correction." },
 ];
 
 export function WaxhawPage() {

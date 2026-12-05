@@ -379,9 +379,9 @@ export function MenuPage() {
                 defect: "~60–70% Defect Removal",
                 desc: "Removes light swirls and minor imperfections. Restores depth and gloss for vehicles in good condition.",
                 prices: [
-                  { label: "Compact 2-Door", price: "$618" },
-                  { label: "Midsize Sedan", price: "$824" },
-                  { label: "SUV / Truck", price: "$1,030" },
+                  { label: "Compact 2-Door", price: "$684" },
+                  { label: "Midsize Sedan", price: "$912" },
+                  { label: "SUV / Truck", price: "$1,140" },
                 ],
               },
               {
@@ -389,9 +389,9 @@ export function MenuPage() {
                 defect: "~85–95% Defect Removal",
                 desc: "Compounding stage to remove deeper scratches and heavy swirl marks, followed by fine polish for a mirror finish.",
                 prices: [
-                  { label: "Compact 2-Door", price: "$1,030" },
-                  { label: "Midsize Sedan", price: "$1,236" },
-                  { label: "SUV / Truck", price: "$1,442" },
+                  { label: "Compact 2-Door", price: "$1,140" },
+                  { label: "Midsize Sedan", price: "$1,368" },
+                  { label: "SUV / Truck", price: "$1,596" },
                 ],
                 popular: true,
               },
@@ -400,9 +400,9 @@ export function MenuPage() {
                 defect: "~95–99% Defect Removal",
                 desc: "Our most thorough correction process with multiple cutting and polishing stages. Transforms neglected paint to showroom quality.",
                 prices: [
-                  { label: "Compact 2-Door", price: "$1,700" },
-                  { label: "Midsize Sedan", price: "$2,060" },
-                  { label: "SUV / Truck", price: "$2,472" },
+                  { label: "Compact 2-Door", price: "$1,938" },
+                  { label: "Midsize Sedan", price: "$2,280" },
+                  { label: "SUV / Truck", price: "$2,736" },
                 ],
               },
             ].map((pkg) => (
@@ -538,15 +538,15 @@ export function MenuPage() {
             type VehicleTier = { key: string; label: string; price: number };
             const PLAN_TIERS: Record<SubscriptionPlanType, VehicleTier[]> = {
               "inside-out": [
-                { key: "sedan", label: "Coupes & Sedans", price: 126 },
-                { key: "small-suv", label: "Small SUVs / Crossovers", price: 147 },
-                { key: "large-suv", label: "Large SUVs / Trucks", price: 168 },
-                { key: "van", label: "Vans / Minivans", price: 210 },
+                { key: "sedan", label: "Coupes & Sedans", price: 170 },
+                { key: "small-suv", label: "Small SUVs / Crossovers", price: 212 },
+                { key: "large-suv", label: "Large SUVs / Trucks", price: 255 },
+                { key: "van", label: "Vans / Minivans", price: 255 },
               ],
               exterior: [
-                { key: "sedan", label: "Coupes & Sedans", price: 63 },
-                { key: "small-suv", label: "Small SUVs / Crossovers", price: 95 },
-                { key: "large-suv-van", label: "Large SUVs, Trucks & Vans", price: 126 },
+                { key: "sedan", label: "Coupes & Sedans", price: 72 },
+                { key: "small-suv", label: "Small SUVs / Crossovers", price: 86 },
+                { key: "large-suv-van", label: "Large SUVs, Trucks & Vans", price: 110 },
               ],
             };
             const tiers = PLAN_TIERS[menuPlanType] || PLAN_TIERS["inside-out"];

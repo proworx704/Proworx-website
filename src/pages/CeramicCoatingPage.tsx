@@ -178,9 +178,9 @@ const COMPARE_ROWS = [
 ];
 
 const CORRECTION_PRICES = [
-  { level: "1-Step", compact: "$618", sedan: "$824", suv: "$1,030" },
-  { level: "2-Step", compact: "$1,030", sedan: "$1,236", suv: "$1,442" },
-  { level: "Multi-Stage", compact: "$1,700", sedan: "$2,060", suv: "$2,472" },
+  { level: "1-Step", compact: "$684", sedan: "$912", suv: "$1,140" },
+  { level: "2-Step", compact: "$1,140", sedan: "$1,368", suv: "$1,596" },
+  { level: "Multi-Stage", compact: "$1,938", sedan: "$2,280", suv: "$2,736" },
 ];
 
 /* Garage photos (no readable plates). Admin can override each through its CMS slot. */

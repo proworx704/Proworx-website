@@ -124,7 +124,7 @@ const AREAS = [
 const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "How much does auto detailing cost in Charlotte NC?",
-    answer: "At ProWorx, an Exterior Only detail starts at $95 and a full Inside & Out on a Van starts at $378. Single-stage paint correction starts at $618 to $1,030 depending on vehicle size, and ceramic coating packages start at $499. These are starting prices: your final price is shown when you book and is based on your location, which covers the drive to you and the local sales tax. First-time customers save 10% on their first detail. <a href=\"/menu\" class=\"text-gold hover:underline\">View our complete pricing menu</a> for exact pricing by vehicle size.",
+    answer: "At ProWorx, an Exterior Only detail starts at $95 and a full Inside & Out on a Van starts at $378. Single-stage paint correction starts at $684 to $1,140 depending on vehicle size, and ceramic coating packages start at $499. These are starting prices: your final price is shown when you book and is based on your location, which covers the drive to you and the local sales tax. First-time customers save 10% on their first detail. <a href=\"/menu\" class=\"text-gold hover:underline\">View our complete pricing menu</a> for exact pricing by vehicle size.",
   },
   {
     question: "Why does my final price depend on my location?",
