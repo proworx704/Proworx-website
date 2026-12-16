@@ -15,7 +15,7 @@ ProWorx Mobile Detailing is Charlotte's GYEON & IGL certified ceramic coating an
 - Paint Correction (1-step enhancement, 2-step, multi-stage)
 - Fleet Detailing (volume pricing, contact for quote)
 - Boat Detailing (exterior from $250, full detail from $600)
-- Monthly Maintenance Plans (from $60.77/month)
+- Monthly Maintenance Plans (Exterior Only from $@@mp.exterior.min@@/month, Full Inside & Out from $@@mp.full.min@@/month; yearly option available)
 
 ## Contact
 

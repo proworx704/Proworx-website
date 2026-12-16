@@ -48,7 +48,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         heading: "Why a Maintenance Plan Makes Sense",
-        body: `<p>One-off details are great, but the real value is in <strong>consistent care</strong>. That's why we created our <a href="/maintenance">monthly maintenance plans</a> — starting at just $59/month for exterior care. Regular maintenance keeps your paint protected, your interior fresh, and your vehicle's resale value high.</p>
+        body: `<p>One-off details are great, but the real value is in <strong>consistent care</strong>. That's why we created our <a href="/maintenance">monthly maintenance plans</a> — starting at just $@@mp.exterior.min@@/month for exterior care. Regular maintenance keeps your paint protected, your interior fresh, and your vehicle's resale value high.</p>
 <p>Think about it: a single paint correction job to fix years of neglect can cost $500–$1,000+. Monthly maintenance prevents that damage from ever accumulating in the first place.</p>`,
       },
       {
@@ -256,7 +256,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         heading: "Consider a Maintenance Plan",
-        body: `<p>The easiest way to keep your vehicle looking its best? Let us handle it. Our <a href="/maintenance">monthly maintenance plans</a> start at $59/month and include regular professional care so you never have to worry about it. We come to you on a regular schedule, keep your vehicle protected, and catch any issues before they become problems.</p>
+        body: `<p>The easiest way to keep your vehicle looking its best? Let us handle it. Our <a href="/maintenance">monthly maintenance plans</a> start at $@@mp.exterior.min@@/month and include regular professional care so you never have to worry about it. We come to you on a regular schedule, keep your vehicle protected, and catch any issues before they become problems.</p>
 <p>Already a client? <a href="https://ops.proworxdetailing.com/schedule" target="_blank" rel="noopener noreferrer">Book your next maintenance wash</a> and keep that shine going.</p>`,
       },
     ],
@@ -471,7 +471,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <li><strong>Certified GYEON and IGL installer</strong> — professional-grade <a href="/ceramic-coating">ceramic coatings</a> backed by manufacturer warranties</li>
 <li><strong>Fully mobile and self-contained</strong> — we bring water, power, and a portable detail tent to your location</li>
 <li><strong>Eco-friendly products and practices</strong> — premium results without the environmental compromise</li>
-<li><strong>Flexible service options</strong> — from one-time full details to <a href="/maintenance">monthly maintenance plans</a> starting at $59/month</li>
+<li><strong>Flexible service options</strong> — from one-time full details to <a href="/maintenance">monthly maintenance plans</a> starting at $@@mp.exterior.min@@/month</li>
 <li><strong>Transparent pricing</strong> — see our complete <a href="/menu">service menu</a> before you book</li>
 </ul>
 <p>We specialize in the services that matter most: <a href="/services">full interior and exterior details</a>, precision <a href="/paint-correction">paint correction</a>, and long-lasting <a href="/ceramic-coating">ceramic coatings</a>.</p>`,
@@ -546,7 +546,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "How to Get the Best Value",
         body: `<p>Here are our honest tips for getting the most value from detailing:</p>
 <ul>
-<li><strong>Maintain regularly.</strong> A car that gets monthly maintenance washes needs less intensive (and less expensive) work. Our <a href="/maintenance">maintenance plans</a> start at just $59/month and keep your vehicle in premium condition year-round.</li>
+<li><strong>Maintain regularly.</strong> A car that gets monthly maintenance washes needs less intensive (and less expensive) work. Our <a href="/maintenance">maintenance plans</a> start at just $@@mp.exterior.min@@/month and keep your vehicle in premium condition year-round.</li>
 <li><strong>Invest in ceramic coating.</strong> Yes, <a href="/ceramic-coating">ceramic coating</a> is a larger upfront cost. But when you factor in 3–10 years of reduced maintenance, fewer washes, and ongoing paint protection, the cost per year is often <em>less</em> than monthly waxing.</li>
 <li><strong>Don\'t cheap out on paint correction.</strong> If your paint has swirl marks and you skip correction before coating, you\'re locking in imperfections. Do it right the first time with <a href="/paint-correction">professional paint correction</a>.</li>
 <li><strong>Bundle services.</strong> Getting paint correction + ceramic coating together is almost always a better value than doing them separately.</li>
@@ -671,7 +671,7 @@ export const BLOG_POSTS: BlogPost[] = [
 <li><strong>Use a dedicated drying towel.</strong> Don\'t reuse a towel from a previous wash — any trapped pollen will scratch the paint.</li>
 <li><strong>Park in a garage when possible.</strong> The simplest defense against pollen is keeping your car covered.</li>
 </ul>
-<p>Not sure you can keep up with the washing schedule? That\'s exactly what our <a href="/maintenance">monthly maintenance plans</a> are designed for. We\'ll handle the regular washes so you don\'t have to worry about it — starting at just $59/month.</p>`,
+<p>Not sure you can keep up with the washing schedule? That\'s exactly what our <a href="/maintenance">monthly maintenance plans</a> are designed for. We\'ll handle the regular washes so you don\'t have to worry about it — starting at just $@@mp.exterior.min@@/month.</p>`,
       },
       {
         heading: "Ceramic Coating: Your Best Pollen Defense",

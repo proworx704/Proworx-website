@@ -31,6 +31,10 @@ async function live() {
 }
 
 const prices = (await live()) ?? fallback;
+// Maintenance plan prices (written by scripts/fetch-plans.mjs before the build): @@mp.full.min@@ is the lowest monthly
+// Inside & Out plan price, @@mp.exterior.sedan@@ a single size.
+const plans = JSON.parse(readFileSync(new URL("../src/data/plans.json", import.meta.url), "utf8")).memberships;
+const planPrice = (plan, z) => (z === "min" ? Math.min(...Object.values(plans[plan])) : plans[plan][z]);
 console.log(`[apply-prices] source: ${prices === fallback ? "fallback file" : "live feed"}`);
 
 let files = 0, swaps = 0;
@@ -41,7 +45,9 @@ const walk = (d) => {
     else if (/\.(html|js|css|txt|xml|json|mjs)$/.test(n)) {
       const s = readFileSync(p, "utf8");
       if (!s.includes("@@")) continue;
-      const t = s.replace(/@@(io|int|ext)\.(coupe|sedan|suv|truck|xl|van)@@/g, (_, g, z) => { swaps++; return String(prices[g][z]); });
+      const t = s
+        .replace(/@@(io|int|ext)\.(coupe|sedan|suv|truck|xl|van)@@/g, (_, g, z) => { swaps++; return String(prices[g][z]); })
+        .replace(/@@mp\.(full|exterior)\.(min|coupe|sedan|suv|truck|xl|van)@@/g, (_, g, z) => { swaps++; return String(planPrice(g, z)); });
       if (t !== s) { writeFileSync(p, t); files++; }
     }
   }
@@ -76,7 +82,7 @@ walk(dist);
 }
 // Anything left over means a typo'd token: stop the build rather than publish "@@" on the site.
 const left = [];
-const scan = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) scan(p); else if (/\.(html|js|txt|xml|json)$/.test(n) && /@@(io|int|ext)\./.test(readFileSync(p, "utf8"))) left.push(p); } };
+const scan = (d) => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) scan(p); else if (/\.(html|js|txt|xml|json)$/.test(n) && /@@(io|int|ext|mp)\./.test(readFileSync(p, "utf8"))) left.push(p); } };
 scan(dist);
 if (left.length) { console.error("[apply-prices] unfilled price tokens in:", left.join(", ")); process.exit(1); }
 console.log(`[apply-prices] ${swaps} prices filled in ${files} files`);

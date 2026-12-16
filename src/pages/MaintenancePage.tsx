@@ -12,25 +12,9 @@ import {
   getCheckoutUrl,
   type SubscriptionPlanType,
 } from "@/lib/subscriptionUrls";
+import { planTiers, usePlanPrices, yearlyBadge, type PlanKey } from "@/lib/planPrices";
 
-/* ── Vehicle Size Tiers per Plan Type ──
-   Inside-Out keeps Van as its own tier (interior size matters).
-   Exterior-Only merges Van into the Large SUV/Truck tier. */
-type VehicleTier = { key: string; label: string; price: number };
-
-const PLAN_TIERS: Record<SubscriptionPlanType, VehicleTier[]> = {
-  "inside-out": [
-    { key: "sedan", label: "Coupes & Sedans", price: 170 },
-    { key: "small-suv", label: "Small SUVs / Crossovers", price: 212 },
-    { key: "large-suv", label: "Large SUVs / Trucks", price: 255 },
-    { key: "van", label: "Vans / Minivans", price: 255 },
-  ],
-  exterior: [
-    { key: "sedan", label: "Coupes & Sedans", price: 72 },
-    { key: "small-suv", label: "Small SUVs / Crossovers", price: 86 },
-    { key: "large-suv-van", label: "Large SUVs, Trucks & Vans", price: 110 },
-  ],
-};
+const PLAN_KEY: Record<SubscriptionPlanType, PlanKey> = { "inside-out": "full", exterior: "exterior" };
 
 /* ── What's included in each plan type ── */
 const PLAN_FEATURES: Record<SubscriptionPlanType, string[]> = {
@@ -64,7 +48,12 @@ const WHO_ITS_FOR = [
 export function MaintenancePage() {
   const { config } = useSiteConfig();
   const [planType, setPlanType] = useState<SubscriptionPlanType>("inside-out");
-  const tiers = PLAN_TIERS[planType] || PLAN_TIERS["inside-out"];
+  // Plan prices and the yearly option come from the ProWorx Ops app (see src/lib/planPrices.ts).
+  const plans = usePlanPrices();
+  const tiers = planTiers(plans, PLAN_KEY[planType]);
+  const badge = yearlyBadge(plans.annual);
+  const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
+  const yearly = billing === "yearly" && !!badge;
   const [vehicleKey, setVehicleKey] = useState<string>(tiers[0].key);
   const currentPlan = SUBSCRIPTION_PLANS[planType];
   const features = PLAN_FEATURES[planType] || PLAN_FEATURES["inside-out"];
@@ -77,7 +66,7 @@ export function MaintenancePage() {
 
   function selectPlan(pt: SubscriptionPlanType) {
     setPlanType(pt);
-    const newTiers = PLAN_TIERS[pt] || PLAN_TIERS["inside-out"];
+    const newTiers = planTiers(plans, PLAN_KEY[pt]);
     if (!newTiers.some((t) => t.key === vehicleKey)) {
       setVehicleKey(newTiers[0].key);
     }
@@ -87,7 +76,7 @@ export function MaintenancePage() {
     <div className="flex-1 flex flex-col">
       <PageSEO
         title="Detailing Maintenance Plans — Charlotte, NC"
-        description="Monthly detailing plans in Charlotte, NC starting at $72/month. Exterior Only or Full Inside & Out. Mobile service, cancel anytime. Initial detail required to start."
+        description="Monthly detailing plans in Charlotte, NC starting at $@@mp.exterior.min@@/month. Exterior Only or Full Inside & Out, monthly or yearly. Mobile service, cancel anytime. Initial detail required to start."
         keywords="monthly car detailing Charlotte NC, car maintenance plan, auto detailing subscription, mobile car wash membership, car detailing membership near me"
         schema={{
           "@context": "https://schema.org",
@@ -102,7 +91,7 @@ export function MaintenancePage() {
             {
               "@type": "FAQPage",
               "mainEntity": [
-                { "@type": "Question", "name": "What are ProWorx maintenance plans?", "acceptedAnswer": { "@type": "Answer", "text": "ProWorx offers two monthly maintenance plans: Exterior Only (starting at $72/month) and Full Inside & Out (starting at $170/month). Both include mobile service and can be canceled anytime. Ceramic-coated vehicles use the same plans — we simply use ceramic-safe products." }},
+                { "@type": "Question", "name": "What are ProWorx maintenance plans?", "acceptedAnswer": { "@type": "Answer", "text": "ProWorx offers two monthly maintenance plans: Exterior Only (starting at $@@mp.exterior.min@@/month) and Full Inside & Out (starting at $@@mp.full.min@@/month). Both include mobile service and can be paid monthly or yearly; monthly plans can be canceled anytime. Ceramic-coated vehicles use the same plans — we simply use ceramic-safe products." }},
                 { "@type": "Question", "name": "Can I cancel my maintenance plan anytime?", "acceptedAnswer": { "@type": "Answer", "text": "Yes! All ProWorx maintenance plans have no long-term contracts. Cancel anytime with no penalty. Billing starts the 1st of the month following signup, so you're never charged twice in your first month." }},
                 { "@type": "Question", "name": "Do I need an initial detail before starting a plan?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. An initial standard detail is required before you're eligible for a monthly maintenance plan — it gets the vehicle to a baseline we can maintain. In the same month as your initial cleaning you have the option to join the monthly membership, which is billed on the 1st of the following month. Initial detail results may vary based on vehicle condition; additional labor time can be added if more is needed." }},
                 { "@type": "Question", "name": "How often do you service my vehicle?", "acceptedAnswer": { "@type": "Answer", "text": "Maintenance plans are billed and serviced monthly. We come to your home or office in Charlotte, Waxhaw, and surrounding areas on a recurring monthly schedule." }}
@@ -113,13 +102,13 @@ export function MaintenancePage() {
               "name": "ProWorx Maintenance Plans",
               "provider": { "@type": "LocalBusiness", "name": "ProWorx Mobile Detailing", "url": "https://www.proworxdetailing.com" },
               "areaServed": { "@type": "City", "name": "Charlotte", "addressRegion": "NC" },
-              "description": "Monthly mobile detailing maintenance plans — 2 core services starting at $72/month. Professional hand wash or full inside & out. Ceramic vehicles welcome at the same price.",
+              "description": "Monthly mobile detailing maintenance plans — 2 core services starting at $@@mp.exterior.min@@/month. Professional hand wash or full inside & out. Ceramic vehicles welcome at the same price.",
               "hasOfferCatalog": {
                 "@type": "OfferCatalog",
                 "name": "Maintenance Plans",
                 "itemListElement": [
-                  { "@type": "Offer", "name": "Exterior Only", "price": "62", "priceCurrency": "USD", "description": "Foam pre-wash, 2-bucket contact wash, wheel & tire scrub, blow dry, spray sealant, tire dressing, exterior glass" },
-                  { "@type": "Offer", "name": "Full Inside & Out", "price": "124", "priceCurrency": "USD", "description": "Complete interior and exterior detail every visit — our most popular plan" }
+                  { "@type": "Offer", "name": "Exterior Only", "price": "@@mp.exterior.min@@", "priceCurrency": "USD", "description": "Foam pre-wash, 2-bucket contact wash, wheel & tire scrub, blow dry, spray sealant, tire dressing, exterior glass" },
+                  { "@type": "Offer", "name": "Full Inside & Out", "price": "@@mp.full.min@@", "priceCurrency": "USD", "description": "Complete interior and exterior detail every visit — our most popular plan" }
                 ]
               }
             }
@@ -219,9 +208,9 @@ export function MaintenancePage() {
         <div className="container">
           <div className="text-center mb-10">
             <p className="text-sm font-semibold text-gold uppercase tracking-widest mb-3">Maintenance Plans</p>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">{currentPlan.shortName} — Monthly</h2>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">{currentPlan.shortName}{badge ? "" : " — Monthly"}</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-              Choose your plan type and vehicle size. Billed monthly, cancel anytime.
+              {badge ? `Choose your plan type and vehicle size. Pay monthly and cancel anytime, or pay yearly${plans.annual.promo ? ` and get ${plans.annual.promo}` : plans.annual.pct ? ` and save ${plans.annual.pct}%` : ""}.` : "Choose your plan type and vehicle size. Billed monthly, cancel anytime."}
             </p>
           </div>
 
@@ -297,15 +286,29 @@ export function MaintenancePage() {
             </select>
           </div>
 
-          {/* ── Monthly Price Card ── */}
+          {/* ── Monthly / Yearly toggle ── */}
+          {badge && (
+            <div className="flex justify-center mb-6">
+              <div className="inline-flex rounded-xl border border-border bg-card p-1">
+                {(["monthly", "yearly"] as const).map((b) => (
+                  <button key={b} onClick={() => setBilling(b)} className={`px-5 py-2 rounded-lg text-sm font-semibold transition-all ${billing === b ? "bg-gold-dark text-gold-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>
+                    {b === "monthly" ? "Monthly" : <>Yearly <span className={billing === b ? "" : "text-gold"}>· {badge}</span></>}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* ── Price Card ── */}
           <div className="max-w-md mx-auto">
             <div className="rounded-2xl bg-card border-2 border-gold shadow-lg shadow-gold/10 p-7 flex flex-col relative">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-gold text-gold-foreground text-xs font-bold rounded-full">Billed Monthly</div>
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-gold text-gold-foreground text-xs font-bold rounded-full">{yearly ? "Billed Yearly" : "Billed Monthly"}</div>
               <h3 className="font-bold text-xl mb-1">{activeTier.label}</h3>
               <p className="text-3xl font-black mb-2">
-                <PriceLabel price={`$${activeTier.price}`} suffix={<span className="text-sm font-normal text-muted-foreground">/month</span>} />
+                <PriceLabel price={`$${(yearly ? activeTier.yearly : activeTier.monthly).toLocaleString("en-US")}`} suffix={<span className="text-sm font-normal text-muted-foreground">{yearly ? "/year" : "/month"}</span>} />
               </p>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-5">Requires a completed initial detail. Join in the same month as your initial cleaning — billing starts the 1st of the following month, so you're never charged twice in your first month.</p>
+              {yearly && <p className="text-sm font-semibold text-gold mb-2">{plans.annual.promo ? `Includes ${plans.annual.promo}` : `Save $${activeTier.saved.toLocaleString("en-US")} (${plans.annual.pct}%) vs. $${activeTier.monthly}/month`}</p>}
+              <p className="text-sm text-muted-foreground leading-relaxed mb-5">{yearly ? `Requires a completed initial detail. Join in the same month as your initial cleaning and pay once for 12 monthly visits.${plans.annual.promo ? ` While this promotion runs, yearly plans come with ${plans.annual.promo} instead of the yearly discount.` : ""}` : "Requires a completed initial detail. Join in the same month as your initial cleaning — billing starts the 1st of the following month, so you're never charged twice in your first month."}</p>
               <ul className="space-y-2.5 flex-1 mb-6">
                 {features.map((feat) => (
                   <li key={feat} className="flex items-start gap-2 text-sm">
@@ -315,7 +318,7 @@ export function MaintenancePage() {
                 ))}
               </ul>
               <Button className="bg-gold-dark text-gold-foreground hover:bg-gold-dark/90 font-bold" asChild>
-                <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackSubscribeClick(`${currentPlan.shortName} Monthly`, checkoutUrl)}>Subscribe Now <ArrowRight className="size-4" /></a>
+                <a href={checkoutUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackSubscribeClick(`${currentPlan.shortName} ${yearly ? "Yearly" : "Monthly"}`, checkoutUrl)}>Subscribe Now <ArrowRight className="size-4" /></a>
               </Button>
             </div>
           </div>
@@ -329,13 +332,15 @@ export function MaintenancePage() {
                     <tr className="border-b border-border bg-muted/30">
                       <th className="text-left p-4 font-semibold">Vehicle Size</th>
                       <th className="p-4 font-semibold text-center bg-gold/5">Monthly</th>
+                      {badge && <th className="p-4 font-semibold text-center">Yearly{plans.annual.promo ? "" : plans.annual.pct ? ` (save ${plans.annual.pct}%)` : ""}</th>}
                     </tr>
                   </thead>
                   <tbody>
                     {tiers.map((t) => (
                       <tr key={t.key} className="border-b border-border/50 last:border-0">
                         <td className="p-4 font-medium">{t.label}</td>
-                        <td className="p-4 text-center tabular-nums font-bold text-gold bg-gold/5"><PriceLabel price={`$${t.price}`} suffix="/month" /></td>
+                        <td className="p-4 text-center tabular-nums font-bold text-gold bg-gold/5"><PriceLabel price={`$${t.monthly}`} suffix="/month" /></td>
+                        {badge && <td className="p-4 text-center tabular-nums font-bold"><PriceLabel price={`$${t.yearly.toLocaleString("en-US")}`} suffix="/year" /></td>}
                       </tr>
                     ))}
                   </tbody>
@@ -347,8 +352,9 @@ export function MaintenancePage() {
           <StartingPriceNote className="text-center max-w-2xl mx-auto" />
 
           <p className="text-center text-sm text-muted-foreground mt-8">
-            No long-term contracts — cancel anytime with no penalty.
+            No long-term contracts on monthly plans — cancel anytime with no penalty.
           </p>
+          {plans.annual.promo && <p className="text-center text-sm text-gold mt-2">Yearly plans include {plans.annual.promo} while this promotion runs (instead of the yearly discount).</p>}
         </div>
       </section>
 
