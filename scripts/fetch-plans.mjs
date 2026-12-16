@@ -8,7 +8,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 const FEED = process.env.PRICES_URL || "https://ops.proworxdetailing.com/api/public/prices";
 const FILE = new URL("../src/data/plans.json", import.meta.url);
 
-export function validPlans(j) {
+export const ORDER = ["coupe", "sedan", "suv", "truck", "xl", "van"];
+
+function validPlans(j) {
   const m = j?.memberships;
   if (!m || typeof m !== "object") return null;
   for (const plan of ["full", "exterior"]) {
@@ -20,7 +22,9 @@ export function validPlans(j) {
   const pct = Number(a.pct ?? 0);
   return {
     memberships: { full: m.full, exterior: m.exterior },
-    memberSizes: Array.isArray(j.memberSizes) && j.memberSizes.length ? j.memberSizes.map((s) => ({ key: String(s.key), label: String(s.label) })) : JSON.parse(readFileSync(FILE, "utf8")).memberSizes,
+    // Smallest to largest: Coupe, Sedan, SUV, Truck, Large SUV, Van.
+    memberSizes: (Array.isArray(j.memberSizes) && j.memberSizes.length ? j.memberSizes.map((s) => ({ key: String(s.key), label: String(s.label) })) : JSON.parse(readFileSync(FILE, "utf8")).memberSizes)
+      .sort((a, b) => (ORDER.indexOf(a.key) + 1 || 99) - (ORDER.indexOf(b.key) + 1 || 99)),
     annual: { on: a.on !== false, pct: pct >= 0 && pct <= 50 ? pct : 0, promo: typeof a.promo === "string" && a.promo.trim() ? a.promo.trim() : null, promoEndsOn: typeof a.promoEndsOn === "string" ? a.promoEndsOn : null },
   };
 }

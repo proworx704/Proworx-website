@@ -1,15 +1,52 @@
 {
   "memberships": {
-    "full": { "coupe": 124, "sedan": 145, "suv": 166, "truck": 166, "xl": 187, "van": 207 },
-    "exterior": { "coupe": 67, "sedan": 72, "suv": 95, "truck": 95, "xl": 110, "van": 110 }
+    "full": {
+      "coupe": 124,
+      "xl": 187,
+      "sedan": 145,
+      "suv": 166,
+      "truck": 166,
+      "van": 207
+    },
+    "exterior": {
+      "sedan": 72,
+      "xl": 110,
+      "van": 110,
+      "coupe": 67,
+      "suv": 95,
+      "truck": 95
+    }
   },
   "memberSizes": [
-    { "key": "coupe", "label": "Coupe" },
-    { "key": "sedan", "label": "Sedan" },
-    { "key": "suv", "label": "Small SUV" },
-    { "key": "truck", "label": "Small truck" },
-    { "key": "xl", "label": "Large SUV / truck" },
-    { "key": "van", "label": "Van" }
+    {
+      "key": "coupe",
+      "label": "Coupe / 2-door"
+    },
+    {
+      "key": "sedan",
+      "label": "Sedan"
+    },
+    {
+      "key": "suv",
+      "label": "Small SUV / crossover"
+    },
+    {
+      "key": "truck",
+      "label": "Small / midsize truck"
+    },
+    {
+      "key": "xl",
+      "label": "Large SUV / off-road / full-size truck"
+    },
+    {
+      "key": "van",
+      "label": "Van / minivan"
+    }
   ],
-  "annual": { "on": true, "pct": 5, "promo": null, "promoEndsOn": null }
+  "annual": {
+    "on": true,
+    "pct": 5,
+    "promo": null,
+    "promoEndsOn": null
+  }
 }
