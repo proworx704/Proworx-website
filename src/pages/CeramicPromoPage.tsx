@@ -21,17 +21,13 @@ import { PriceLabel, StartingPriceNote } from "@/components/PricingDisclaimer";
 import { PageSEO } from "@/components/PageSEO";
 import { PHONE, PHONE_LINK } from "@/lib/constants";
 import { trackPhoneClick, trackSubscribeClick, trackViewContent } from "@/lib/tracking";
+import { planFrom, planTiers, usePlanPrices } from "@/lib/planPrices";
 
 /* ── Square Promo Plan checkout link ── */
 const PROMO_CHECKOUT_URL = "https://ops.proworxdetailing.com/schedule";
 
 /* ── Vehicle-size pricing ── */
-const VEHICLE_PRICING = [
-  { size: "Sedan", monthly: "$170" },
-  { size: "Small SUV / Truck", monthly: "$212" },
-  { size: "Large SUV / Off-Road", monthly: "$255" },
-  { size: "Van", monthly: "$255" },
-];
+// Monthly Inside & Out plan prices come from the ProWorx Ops app (src/lib/planPrices.ts), by the app's vehicle sizes.
 
 /* ── Contract terms ── */
 const COATING_VALUE = "$899";
@@ -75,6 +71,10 @@ const AREAS = [
 ];
 
 export function CeramicPromoPage() {
+  const plans = usePlanPrices();
+  const VEHICLE_PRICING = planTiers(plans, "full").map((t) => ({ size: t.label, monthly: `$${t.monthly}` }));
+  const from = planFrom(plans, "full");
+  const usd = (n: number) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   useEffect(() => {
     window.scrollTo(0, 0);
     trackViewContent("Ceramic Membership Promo", "Promo");
@@ -119,7 +119,7 @@ export function CeramicPromoPage() {
           </p>
 
           <p className="text-lg text-amber-400 font-semibold mb-10">
-            Starting at $170/month · We come to you · GYEON Certified
+            Starting at ${from}/month · We come to you · GYEON Certified
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
@@ -395,12 +395,12 @@ export function CeramicPromoPage() {
       <section className="py-16 sm:py-20">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">The Math Speaks for Itself</h2>
-          <p className="text-zinc-400 text-lg mb-10">Example: Sedan at $170/mo</p>
+          <p className="text-zinc-400 text-lg mb-10">Example: {VEHICLE_PRICING[0]?.size ?? "Coupe"} at ${from}/mo</p>
           <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 sm:p-10">
             <div className="space-y-4 text-left">
               <div className="flex justify-between items-center py-3 border-b border-zinc-800">
                 <span className="text-zinc-300">12 monthly Inside &amp; Out details</span>
-                <span className="text-zinc-400 font-semibold">$2,040.00</span>
+                <span className="text-zinc-400 font-semibold">{usd(from * 12)}</span>
               </div>
               <div className="flex justify-between items-center py-3 border-b border-zinc-800">
                 <span className="text-zinc-300">Q² Pure EVO 3-Year Ceramic Coating</span>
@@ -412,14 +412,14 @@ export function CeramicPromoPage() {
               </div>
               <div className="flex justify-between items-center py-3 border-b border-zinc-800">
                 <span className="text-white font-medium">Total value</span>
-                <span className="text-zinc-400 font-bold text-lg line-through">$2,989+</span>
+                <span className="text-zinc-400 font-bold text-lg line-through">{usd(from * 12 + 899).replace(".00", "")}+</span>
               </div>
               <div className="flex justify-between items-center py-4 bg-amber-500/10 rounded-xl px-4 -mx-4">
                 <div>
                   <span className="text-amber-400 font-bold text-lg">You pay</span>
-                  <span className="text-zinc-500 block text-sm">$170/mo × 12 months</span>
+                  <span className="text-zinc-500 block text-sm">${from}/mo × 12 months</span>
                 </div>
-                <span className="text-amber-400 font-black text-2xl">$2,040.00</span>
+                <span className="text-amber-400 font-black text-2xl">{usd(from * 12)}</span>
               </div>
             </div>
             <p className="text-center text-amber-400/80 text-sm font-medium mt-6">

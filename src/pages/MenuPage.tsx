@@ -10,6 +10,7 @@ import {
   type SubscriptionPlanType,
 } from "@/lib/subscriptionUrls";
 import { PriceLabel, StartingPriceNote } from "@/components/PricingDisclaimer";
+import { planTiers, usePlanPrices, yearlyBadge } from "@/lib/planPrices";
 
 /* ── helpers ─────────────────────────────────────────────────────────── */
 function BookBtn({ href, children, variant = "gold", onClick }: { href: string; children: React.ReactNode; variant?: "gold" | "outline"; onClick?: () => void }) {
@@ -142,6 +143,9 @@ export function MenuPage() {
   const bookCeramicInfinite2 = config.ceramicDepositInfinite2 || ceramicFallback;
   // Subscription plan type state for memberships section
   const [menuPlanType, setMenuPlanType] = useState<SubscriptionPlanType>("inside-out");
+  const menuPlans = usePlanPrices();
+  const [menuBilling, setMenuBilling] = useState<"monthly" | "yearly">("monthly");
+  const [menuSize, setMenuSize] = useState<string>("coupe");
   const phoneLink = config.phoneLink || "tel:+19802721903";
 
   const NAV = [
@@ -531,26 +535,15 @@ export function MenuPage() {
         <Section id="memberships">
           <SectionHeader
             label="Maintenance Plans"
-            title={`${SUBSCRIPTION_PLANS[menuPlanType].shortName} — Monthly`}
-            subtitle="Choose your plan type and vehicle size. Billed monthly, cancel anytime."
+            title={SUBSCRIPTION_PLANS[menuPlanType].shortName}
+            subtitle="Choose your plan type and vehicle size. Pay monthly and cancel anytime, or pay yearly."
           />
           {(() => {
-            type VehicleTier = { key: string; label: string; price: number };
-            const PLAN_TIERS: Record<SubscriptionPlanType, VehicleTier[]> = {
-              "inside-out": [
-                { key: "sedan", label: "Coupes & Sedans", price: 170 },
-                { key: "small-suv", label: "Small SUVs / Crossovers", price: 212 },
-                { key: "large-suv", label: "Large SUVs / Trucks", price: 255 },
-                { key: "van", label: "Vans / Minivans", price: 255 },
-              ],
-              exterior: [
-                { key: "sedan", label: "Coupes & Sedans", price: 72 },
-                { key: "small-suv", label: "Small SUVs / Crossovers", price: 86 },
-                { key: "large-suv-van", label: "Large SUVs, Trucks & Vans", price: 110 },
-              ],
-            };
-            const tiers = PLAN_TIERS[menuPlanType] || PLAN_TIERS["inside-out"];
-            const [menuSize, setMenuSize] = useState<string>(tiers[0].key);
+            // Plan prices and the yearly option come from the ProWorx Ops app (see src/lib/planPrices.ts).
+            const tiersFor = (pt: SubscriptionPlanType) => planTiers(menuPlans, pt === "exterior" ? "exterior" : "full");
+            const tiers = tiersFor(menuPlanType);
+            const badge = yearlyBadge(menuPlans.annual);
+            const yearly = menuBilling === "yearly" && !!badge;
             const activeTier = tiers.find((t) => t.key === menuSize) || tiers[0];
             const currentMenuPlan = SUBSCRIPTION_PLANS[menuPlanType];
             const checkoutUrl = getCheckoutUrl(menuPlanType);
@@ -565,7 +558,7 @@ export function MenuPage() {
                         key={pt}
                         onClick={() => {
                           setMenuPlanType(pt);
-                          const newTiers = PLAN_TIERS[pt] || PLAN_TIERS["inside-out"];
+                          const newTiers = tiersFor(pt);
                           if (!newTiers.some((t) => t.key === menuSize)) setMenuSize(newTiers[0].key);
                         }}
                         className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
@@ -592,13 +585,24 @@ export function MenuPage() {
                     </button>
                   ))}
                 </div>
-                {/* Monthly price card */}
+                {/* Monthly / yearly */}
+                {badge && (
+                  <div className="inline-flex rounded-xl border border-border bg-card p-1 mb-5">
+                    {(["monthly", "yearly"] as const).map((b) => (
+                      <button key={b} onClick={() => setMenuBilling(b)} className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${menuBilling === b ? "bg-gold-dark text-gold-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>
+                        {b === "monthly" ? "Monthly" : `Yearly · ${badge}`}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {/* Price card */}
                 <div className="max-w-sm rounded-2xl bg-card border-2 border-gold shadow-lg shadow-gold/10 p-5 relative">
-                  <div className="absolute -top-2.5 left-4 px-3 py-0.5 bg-gold text-gold-foreground text-[10px] font-bold rounded-full uppercase tracking-wider">Billed Monthly</div>
+                  <div className="absolute -top-2.5 left-4 px-3 py-0.5 bg-gold text-gold-foreground text-[10px] font-bold rounded-full uppercase tracking-wider">{yearly ? "Billed Yearly" : "Billed Monthly"}</div>
                   <h3 className="font-bold text-base mt-1 mb-1">{activeTier.label}</h3>
-                  <p className="text-2xl font-black mb-1"><PriceLabel price={`$${activeTier.price}`} suffix={<span className="text-sm font-normal text-muted-foreground">/month</span>} /></p>
-                  <p className="text-xs text-muted-foreground leading-relaxed mb-4">Billing starts the 1st of the month following signup — you're never charged twice in your first month.</p>
-                  <BookBtn href={checkoutUrl} onClick={() => trackSubscribeClick(`${currentMenuPlan.shortName} Monthly`, checkoutUrl)}>Subscribe <ArrowRight className="size-4" /></BookBtn>
+                  <p className="text-2xl font-black mb-1"><PriceLabel price={`$${(yearly ? activeTier.yearly : activeTier.monthly).toLocaleString("en-US")}`} suffix={<span className="text-sm font-normal text-muted-foreground">{yearly ? "/year" : "/month"}</span>} /></p>
+                  {yearly && <p className="text-xs font-semibold text-gold mb-1">{menuPlans.annual.promo ? `Includes ${menuPlans.annual.promo}` : `Save $${activeTier.saved.toLocaleString("en-US")} (${menuPlans.annual.pct}%)`}</p>}
+                  <p className="text-xs text-muted-foreground leading-relaxed mb-4">{yearly ? `Pay once for 12 monthly visits.${menuPlans.annual.promo ? ` While this promotion runs, yearly plans come with ${menuPlans.annual.promo} instead of the yearly discount.` : ""}` : "Billing starts the 1st of the month following signup — you're never charged twice in your first month."}</p>
+                  <BookBtn href={checkoutUrl} onClick={() => trackSubscribeClick(`${currentMenuPlan.shortName} ${yearly ? "Yearly" : "Monthly"}`, checkoutUrl)}>Subscribe <ArrowRight className="size-4" /></BookBtn>
                 </div>
                 <StartingPriceNote />
               </div>
