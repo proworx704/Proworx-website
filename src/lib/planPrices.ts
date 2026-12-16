@@ -8,11 +8,15 @@ import built from "@/data/plans.json";
 
 export type PlanKey = "full" | "exterior";
 export type Annual = { on: boolean; pct: number; promo: string | null; promoEndsOn: string | null };
+/** Sizes always read smallest to largest: Coupe, Sedan, SUV, Truck, Large SUV, Van (the order Charles uses everywhere). */
+const ORDER = ["coupe", "sedan", "suv", "truck", "xl", "van"];
+const sizeOrder = (l: { key: string; label: string }[]) => [...l].sort((a, b) => (ORDER.indexOf(a.key) + 1 || 99) - (ORDER.indexOf(b.key) + 1 || 99));
+
 export type Plans = { memberships: Record<PlanKey, Record<string, number>>; memberSizes: { key: string; label: string }[]; annual: Annual };
 export type Tier = { key: string; label: string; monthly: number; yearly: number; saved: number };
 
 const FEED = "https://ops.proworxdetailing.com/api/public/prices";
-export const BUILT_PLANS = built as Plans;
+export const BUILT_PLANS: Plans = { ...(built as Plans), memberSizes: sizeOrder((built as Plans).memberSizes) };
 
 function valid(j: unknown): Plans | null {
   const x = j as Partial<Plans> | null;
@@ -22,7 +26,7 @@ function valid(j: unknown): Plans | null {
   const a = (x?.annual ?? {}) as Partial<Annual>;
   return {
     memberships: { full: m.full, exterior: m.exterior },
-    memberSizes: x?.memberSizes?.length ? x.memberSizes : BUILT_PLANS.memberSizes,
+    memberSizes: sizeOrder(x?.memberSizes?.length ? x.memberSizes : BUILT_PLANS.memberSizes),
     annual: { on: a.on !== false, pct: Number(a.pct ?? 0), promo: a.promo ?? null, promoEndsOn: a.promoEndsOn ?? null },
   };
 }
