@@ -1,54 +1,18 @@
-import { useQuery } from "convex/react";
-import { api } from "../../convex/_generated/api";
-import { createContext, useContext, useMemo } from "react";
+import content from "@/data/siteContent.json";
 
 type PhotoEntry = { url: string; focalY?: number };
-type PhotoMap = Record<string, PhotoEntry>;
 
-const PhotoContext = createContext<PhotoMap>({});
+/** Photo slots chosen for the site. Edit src/data/siteContent.json. */
+const PHOTOS = content.photos as Record<string, PhotoEntry | undefined>;
 
-/**
- * Wrap your app in this to load all CMS photos once.
- * Child components can use <CmsImg> or usePhotoUrl().
- */
-export function PhotoProvider({ children }: { children: React.ReactNode }) {
-  const allPhotos = useQuery(api.cms.getAllPhotos);
-  
-  const photoMap = useMemo(() => {
-    const map: PhotoMap = {};
-    if (allPhotos) {
-      for (const p of allPhotos) {
-        map[p.slot] = {
-          url: p.storageUrl || p.staticPath,
-          focalY: (p as Record<string, unknown>).focalY as number | undefined,
-        };
-      }
-    }
-    return map;
-  }, [allPhotos]);
-
-  return (
-    <PhotoContext.Provider value={photoMap}>
-      {children}
-    </PhotoContext.Provider>
-  );
-}
-
-/**
- * Get the URL for a photo slot. Returns custom upload URL if available, else static path.
- */
+/** URL for a photo slot, or the fallback when no photo is set. */
 export function usePhotoUrl(slot: string, fallback: string): string {
-  const map = useContext(PhotoContext);
-  return map[slot]?.url || fallback;
+  return PHOTOS[slot]?.url || fallback;
 }
 
-/**
- * Get the focal-Y percentage for a photo slot.
- * Returns the DB value if set, otherwise undefined.
- */
+/** Vertical focal point (0-100) for a photo slot, when one is set. */
 export function usePhotoFocalY(slot: string): number | undefined {
-  const map = useContext(PhotoContext);
-  return map[slot]?.focalY;
+  return PHOTOS[slot]?.focalY;
 }
 
 /**
