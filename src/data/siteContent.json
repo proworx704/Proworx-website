@@ -1,0 +1,325 @@
+{
+  "siteConfig": {
+    "appName": "ProWorx Detailing",
+    "phone": "(980) 272-1903",
+    "phoneLink": "tel:+19802721903",
+    "email": "detailing@proworxdetailing.com",
+    "address": "3008 Collaroy Rd, Waxhaw, NC 28173",
+    "instagramUrl": "https://www.instagram.com/proworxdetailing/",
+    "facebookUrl": "https://www.facebook.com/proworxdetailing",
+    "googleBusinessUrl": "https://g.page/proworxdetailing",
+    "giftCardsUrl": "https://ops.proworxdetailing.com/gift",
+    "bookingUrl": "https://ops.proworxdetailing.com/schedule",
+    "ceramicDepositUrl": "https://ops.proworxdetailing.com/schedule",
+    "hoursWeekday": "9:30 AM – 6:00 PM",
+    "hoursSaturday": "9:30 AM – 3:00 PM",
+    "hoursSunday": "Closed",
+    "bookingUrlInterior": "https://ops.proworxdetailing.com/schedule/interior-only-detail",
+    "bookingUrlFullDetail": "https://ops.proworxdetailing.com/schedule/standard-inside-and-out",
+    "bookingUrlExterior": "https://ops.proworxdetailing.com/schedule/exterior-only-detail",
+    "bookingUrlHomeCta": "https://ops.proworxdetailing.com/schedule",
+    "bookingUrlAddOns": "https://ops.proworxdetailing.com/schedule",
+    "bookingUrlPaintCorrection": "https://ops.proworxdetailing.com/schedule",
+    "bookingUrlBoat": "https://ops.proworxdetailing.com/schedule/boats",
+    "bookingUrlMaintenance": "https://book.proworxdetailing.com/book?category=membership",
+    "ceramicDeposit1yr": "https://ops.proworxdetailing.com/schedule/gyeon-q2-one-evo-1-year-ceramic-coating",
+    "ceramicDeposit3yr": "https://ops.proworxdetailing.com/schedule/gyeon-q2-pure-evo-3-year-ceramic-coating",
+    "widgetUrl:1-step-enhancement-polish": "https://ops.proworxdetailing.com/schedule/1-step-enhancement-polish",
+    "widgetUrl:2-step-paint-correction": "https://ops.proworxdetailing.com/schedule/2-step-paint-correction",
+    "widgetUrl:elite-exterior": "https://ops.proworxdetailing.com/schedule",
+    "widgetUrl:elite-inside-out": "https://ops.proworxdetailing.com/schedule",
+    "widgetUrl:elite-interior": "https://ops.proworxdetailing.com/schedule",
+    "widgetUrl:gyeon-flash-evo": "https://ops.proworxdetailing.com/schedule",
+    "widgetUrl:gyeon-one-evo": "https://ops.proworxdetailing.com/schedule/gyeon-q2-one-evo-1-year-ceramic-coating",
+    "widgetUrl:gyeon-pure-evo": "https://ops.proworxdetailing.com/schedule/gyeon-q2-pure-evo-3-year-ceramic-coating",
+    "widgetUrl:multi-stage-correction": "https://ops.proworxdetailing.com/schedule/multi-stage-correction",
+    "widgetUrl:premium-exterior": "https://ops.proworxdetailing.com/schedule",
+    "widgetUrl:premium-interior": "https://ops.proworxdetailing.com/schedule",
+    "widgetUrl:premium-io-exterior": "https://ops.proworxdetailing.com/schedule",
+    "widgetUrl:premium-io-interior": "https://ops.proworxdetailing.com/schedule",
+    "widgetUrl:standard-exterior": "https://ops.proworxdetailing.com/schedule/exterior-only-detail",
+    "widgetUrl:standard-inside-out": "https://ops.proworxdetailing.com/schedule/standard-inside-and-out",
+    "widgetUrl:standard-interior": "https://ops.proworxdetailing.com/schedule/interior-only-detail",
+    "widgetUrl:maintenance-booking": "https://ops.proworxdetailing.com/schedule/membership",
+    "ceramicDepositInfinite1": "https://ops.proworxdetailing.com/schedule/gyeon-infinite-type-1-lifetime-ceramic-coating",
+    "ceramicDepositInfinite2": "https://ops.proworxdetailing.com/schedule/gyeon-infinite-type-1-2-ultimate-ceramic-coating",
+    "widgetUrl:header-book-now": "https://ops.proworxdetailing.com/schedule",
+    "widgetUrl:homepage-cta": "https://ops.proworxdetailing.com/schedule",
+    "widgetUrl:paint-correction-cta": "https://ops.proworxdetailing.com/schedule",
+    "widgetUrl:boat-detail-cta": "https://ops.proworxdetailing.com/schedule/boats",
+    "widgetUrl:basic-boat-wash": "https://ops.proworxdetailing.com/schedule/boats",
+    "widgetUrl:interior-boat-detail": "https://ops.proworxdetailing.com/schedule/boats",
+    "widgetUrl:exterior-boat-detail": "https://ops.proworxdetailing.com/schedule/boats",
+    "widgetUrl:full-boat-detail": "https://ops.proworxdetailing.com/schedule/boats",
+    "widgetUrl:boat-1step-polish": "https://ops.proworxdetailing.com/schedule/boats",
+    "widgetUrl:boat-2step-correction": "https://ops.proworxdetailing.com/schedule/boats",
+    "widgetUrl:boat-multistage-correction": "https://ops.proworxdetailing.com/schedule/boats",
+    "widgetUrl:boat-ceramic-gelcoat": "https://ops.proworxdetailing.com/schedule/boats",
+    "subscribeUrl:membership-exterior": "https://ops.proworxdetailing.com/schedule/membership",
+    "subscribeUrl:membership-interior": "https://ops.proworxdetailing.com/schedule/membership",
+    "subscribeUrl:membership-full": "https://ops.proworxdetailing.com/schedule/membership",
+    "subscribeUrl:membership-ceramic": "https://ops.proworxdetailing.com/schedule/membership",
+    "subscribeUrl:membership-ceramic-exterior": "https://ops.proworxdetailing.com/schedule/membership",
+    "subscribeUrl:membership-ceramic-io": "https://ops.proworxdetailing.com/schedule/membership",
+    "bookingUrlMembership": "https://ops.proworxdetailing.com/schedule/membership"
+  },
+  "services": [
+    {
+      "category": "interiorPackages",
+      "name": "Pet Hair Removal",
+      "description": "Thorough removal of pet hair from carpets and seats.",
+      "price": "$80",
+      "duration": "1 hr",
+      "order": 0
+    },
+    {
+      "category": "interiorPackages",
+      "name": "Steam Cleaning (Vents, Plastics, Crevices)",
+      "description": "High-temp steam sanitizes hard-to-reach areas and freshens vents.",
+      "price": "$60",
+      "duration": "30 min",
+      "order": 1
+    },
+    {
+      "category": "interiorPackages",
+      "name": "Stain Removal (Targeted)",
+      "description": "Specialized treatment for stubborn stains on fabric, carpet, or seats.",
+      "price": "$45",
+      "duration": "30 min",
+      "order": 2
+    },
+    {
+      "category": "interiorPackages",
+      "name": "Odor/Ozone Treatment",
+      "description": "Ozone generator neutralizes odors (smoke, pets, mildew).",
+      "price": "$45",
+      "duration": "30 min",
+      "order": 3
+    },
+    {
+      "category": "interiorAddons",
+      "name": "Plastic & Vinyl UV Protection",
+      "description": "Protects dashboards, door panels, and trim with UV-blocking treatment.",
+      "price": "$40",
+      "duration": "30 min",
+      "order": 0
+    },
+    {
+      "category": "interiorAddons",
+      "name": "Leather Deep Clean & Condition",
+      "description": "Cleans and nourishes leather seats/trim to restore suppleness and prevent cracking.",
+      "price": "$25",
+      "duration": "20 min",
+      "order": 1
+    },
+    {
+      "category": "interiorAddons",
+      "name": "Premium Fragrance",
+      "description": "Choose a premium, long-lasting scent.",
+      "price": "$20",
+      "duration": "5 min",
+      "order": 2
+    },
+    {
+      "category": "exteriorPackages",
+      "name": "Paint Protection",
+      "description": "Paint Protection (Short → Long Term)",
+      "price": "Price varies",
+      "duration": "45 min+",
+      "order": 0
+    },
+    {
+      "category": "exteriorPackages",
+      "name": "Engine Bay",
+      "description": "Basic degrease & rinse (0.5 hr) or full engine bay detail with dressing (1 hr).",
+      "price": "Price varies",
+      "duration": "30 min+",
+      "order": 1
+    },
+    {
+      "category": "exteriorPackages",
+      "name": "Headlight Restoration + UV Sealant",
+      "description": "Removes oxidation, restores clarity.",
+      "price": "$80",
+      "duration": "1 hr",
+      "order": 2
+    },
+    {
+      "category": "exteriorPackages",
+      "name": "Wheel Polishing & Protection",
+      "description": "Polishes away oxidation and applies a sealant/ceramic layer for longer-lasting shine.",
+      "price": "$80",
+      "duration": "1 hr",
+      "order": 3
+    },
+    {
+      "category": "exteriorPackages",
+      "name": "Trim Restoration",
+      "description": "Revives faded plastics with UV protection.",
+      "price": "$80",
+      "duration": "30 min",
+      "order": 4
+    },
+    {
+      "category": "exteriorAddons",
+      "name": "Glass Polishing (Spots/Rain/Haze Removal)",
+      "description": "Polishes glass to remove water spots, rain marks, and haze.",
+      "price": "$80",
+      "duration": "30 min",
+      "order": 0
+    },
+    {
+      "category": "exteriorAddons",
+      "name": "Iron Decontamination (Wheels)",
+      "description": "Chemical treatment to dissolve embedded brake dust and fallout from wheels.",
+      "price": "$40",
+      "duration": "5 min",
+      "order": 1
+    },
+    {
+      "category": "ceramicAddons",
+      "name": "Ceramic Tire Dressing",
+      "description": "Long-lasting, deep black finish for tires with UV protection.",
+      "price": "$20",
+      "duration": "30 min",
+      "order": 0
+    },
+    {
+      "category": "ceramicAddons",
+      "name": "Convertible Top Fabric Protection",
+      "description": "Hydrophobic treatment for convertible tops.",
+      "price": "$100",
+      "duration": "30 min",
+      "order": 1
+    },
+    {
+      "category": "ceramicAddons",
+      "name": "GYEON Leather Shield",
+      "description": "Ceramic coating for leather to resist dye transfer, staining, and UV fading.",
+      "price": "$60",
+      "duration": "20 min",
+      "order": 2
+    },
+    {
+      "category": "ceramicAddons",
+      "name": "GYEON View (Windshield Ceramic – 12+ mo)",
+      "description": "Long-lasting hydrophobic coating for superior rain visibility.",
+      "price": "$120",
+      "duration": "1 hr 30 min",
+      "order": 3
+    },
+    {
+      "category": "ceramicAddons",
+      "name": "GYEON Fabric Coat",
+      "description": "Hydrophobic fabric protection for seats and carpets.",
+      "price": "$40",
+      "duration": "30 min",
+      "order": 4
+    },
+    {
+      "category": "ceramicAddons",
+      "name": "Rain Repellent Glass Treatment",
+      "description": "Water-beading layer for safer wet driving.",
+      "price": "$40",
+      "duration": "5 min",
+      "order": 5
+    },
+    {
+      "category": "ceramicAddons",
+      "name": "Fabric Protection / Weather Guard",
+      "description": "Hydrophobic barrier for seats, carpets, and mats to resist spills and stains.",
+      "price": "$80",
+      "duration": "10 min",
+      "order": 6
+    }
+  ],
+  "photos": {
+    "card-ceramic": {
+      "url": "/images/cms/card-ceramic.jpg"
+    },
+    "card-ceramic-why": {
+      "url": "/images/aston-front.jpg"
+    },
+    "card-exterior": {
+      "url": "/images/rangerover-front.jpg"
+    },
+    "card-fleet": {
+      "url": "/images/porsche-van.jpg"
+    },
+    "card-full-detail": {
+      "url": "/images/ferrari-profile.jpg"
+    },
+    "card-paint": {
+      "url": "/images/cms/card-paint.jpg"
+    },
+    "ceramic-process": {
+      "url": "/images/ferrari-side.jpg"
+    },
+    "ceramic-why": {
+      "url": "/images/aston-front.jpg"
+    },
+    "fleet-hero": {
+      "url": "/images/porsche-van.jpg"
+    },
+    "fleet-process": {
+      "url": "/images/cms/fleet-process.jpg"
+    },
+    "gallery-1": {
+      "url": "/images/cms/gallery-1.jpg"
+    },
+    "gallery-2": {
+      "url": "/images/ferrari-profile.jpg"
+    },
+    "gallery-3": {
+      "url": "/images/vanquish-interior.jpg"
+    },
+    "gallery-4": {
+      "url": "/images/escalade-rear.jpg"
+    },
+    "gallery-5": {
+      "url": "/images/aston-rear.jpg"
+    },
+    "gallery-6": {
+      "url": "/images/rangerover-front.jpg"
+    },
+    "gallery-7": {
+      "url": "/images/tesla-bay.jpg"
+    },
+    "gallery-8": {
+      "url": "/images/rangerover-interior.jpg"
+    },
+    "gallery-9": {
+      "url": "/images/full-insideout.jpg"
+    },
+    "homepage-about": {
+      "url": "/images/cms/homepage-about.jpg"
+    },
+    "homepage-cta": {
+      "url": "/images/ferrari-profile.jpg"
+    },
+    "homepage-fleet": {
+      "url": "/images/porsche-van.jpg"
+    },
+    "homepage-interior": {
+      "url": "/images/vanquish-interior.jpg"
+    },
+    "paint-hero": {
+      "url": "/images/tesla-bay.jpg"
+    },
+    "paint-results": {
+      "url": "/images/corvette-front.jpg"
+    },
+    "services-exterior": {
+      "url": "/images/porsche-foam.jpg"
+    },
+    "services-hero": {
+      "url": "/images/corvette-front.jpg"
+    },
+    "services-interior": {
+      "url": "/images/rangerover-interior.jpg"
+    },
+    "services-standard": {
+      "url": "/images/full-insideout.jpg"
+    }
+  }
+}

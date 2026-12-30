@@ -4,7 +4,6 @@ import { ScrollToTop } from "./components/ScrollToTop";
 import { SiteHeader } from "./components/SiteHeader";
 import { PricingDisclaimer } from "./components/PricingDisclaimer";
 import { SiteFooter } from "./components/SiteFooter";
-import { PhotoProvider } from "./components/CmsImg";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { Toaster } from "./components/ui/sonner";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -45,7 +44,6 @@ const ContactPage = lazyRetry(() => import("./pages/ContactPage").then(m => ({ d
 const FleetPage = lazyRetry(() => import("./pages/FleetPage").then(m => ({ default: m.FleetPage })));
 const BoatDetailingPage = lazyRetry(() => import("./pages/BoatDetailingPage").then(m => ({ default: m.BoatDetailingPage })));
 const MaintenancePage = lazyRetry(() => import("./pages/MaintenancePage").then(m => ({ default: m.MaintenancePage })));
-const AdminPage = lazyRetry(() => import("./pages/AdminPage").then(m => ({ default: m.AdminPage })));
 const BlogPage = lazyRetry(() => import("./pages/BlogPage").then(m => ({ default: m.BlogPage })));
 const BlogPostPage = lazyRetry(() => import("./pages/BlogPostPage").then(m => ({ default: m.BlogPostPage })));
 const WaxhawPage = lazyRetry(() => import("./pages/WaxhawPage").then(m => ({ default: m.WaxhawPage })));
@@ -105,7 +103,6 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark" switchable={false}>
-        <PhotoProvider>
         <Toaster />
         <ScrollToTop />
         <Routes>
@@ -141,10 +138,8 @@ function App() {
           <Route path="/ceramic-promo" element={<SiteLayout><Suspense fallback={<PageLoader />}><CeramicPromoPage /></Suspense></SiteLayout>} />
           <Route path="/privacy-policy" element={<SiteLayout><PrivacyPolicyPage /></SiteLayout>} />
           <Route path="/terms" element={<SiteLayout><TermsOfServicePage /></SiteLayout>} />
-          <Route path="/admin" element={<Suspense fallback={<PageLoader />}><AdminPage /></Suspense>} />
           <Route path="*" element={<SiteLayout><NotFoundPage /></SiteLayout>} />
         </Routes>
-      </PhotoProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );

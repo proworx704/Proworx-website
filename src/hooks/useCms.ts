@@ -1,8 +1,6 @@
-import { useQuery, useMutation } from "convex/react";
-import { useEffect, useRef, useMemo } from "react";
-import { api } from "../../convex/_generated/api";
+import content from "@/data/siteContent.json";
 
-// Default values (fallback when Convex hasn't loaded yet)
+// Default values. Anything set in src/data/siteContent.json overrides these.
 const DEFAULTS: Record<string, string> = {
   appName: "ProWorx Detailing",
   phone: "(980) 272-1903",
@@ -31,7 +29,7 @@ const DEFAULTS: Record<string, string> = {
   hoursWeekday: "9:30 AM – 6:00 PM",
   hoursSaturday: "9:30 AM – 3:00 PM",
   hoursSunday: "Closed",
-  // CTA widget URLs (hardcoded fallbacks for Convex reactive query limits)
+  // CTA widget URLs
   "widgetUrl:header-book-now": "https://ops.proworxdetailing.com/schedule",
   "widgetUrl:homepage-cta": "https://ops.proworxdetailing.com/schedule",
   "widgetUrl:paint-correction-cta": "https://ops.proworxdetailing.com/schedule",
@@ -67,109 +65,35 @@ const DEFAULTS: Record<string, string> = {
   "subscribeUrl:membership-ceramic-io": "https://ops.proworxdetailing.com/schedule/membership",
 };
 
-/**
- * Hook: returns all siteConfig values as a Record<string, string>
- * Auto-seeds on first load if tables are empty.
- */
+export type ServiceItem = {
+  category: string;
+  name: string;
+  description: string;
+  price: string;
+  duration: string;
+  order: number;
+};
+
+const CONFIG: Record<string, string> = {
+  ...DEFAULTS,
+  ...(content.siteConfig as Record<string, string>),
+};
+
+const SERVICES: Record<string, ServiceItem[]> = {};
+for (const item of content.services as ServiceItem[]) {
+  if (!SERVICES[item.category]) SERVICES[item.category] = [];
+  SERVICES[item.category].push(item);
+}
+for (const list of Object.values(SERVICES)) {
+  list.sort((a, b) => a.order - b.order);
+}
+
+/** Site settings (contact info, links, hours). Edit src/data/siteContent.json. */
 export function useSiteConfig() {
-  const allConfig = useQuery(api.cms.getAllConfig);
-  const seed = useMutation(api.cms.checkAndSeed);
-  const seeded = useRef(false);
-
-  useEffect(() => {
-    if (allConfig !== undefined && allConfig.length === 0 && !seeded.current) {
-      seeded.current = true;
-      seed().catch(console.error);
-    }
-  }, [allConfig, seed]);
-
-  // Build config: DEFAULTS first, then CMS values override.
-  // Widget URLs that the Convex reactive subscription might miss
-  // are in DEFAULTS as hardcoded fallbacks, so CTA buttons always work.
-  const config = useMemo(() => {
-    const cfg: Record<string, string> = { ...DEFAULTS };
-    if (allConfig) {
-      for (const item of allConfig) {
-        cfg[item.key] = item.value;
-      }
-    }
-    return cfg;
-  }, [allConfig]);
-
-  if (allConfig === undefined) {
-    return { config: DEFAULTS, isLoading: true };
-  }
-
-  return { config, isLoading: false };
+  return { config: CONFIG, isLoading: false };
 }
 
-/**
- * Hook: returns services grouped by category
- */
+/** Services grouped by category. Edit src/data/siteContent.json. */
 export function useServices() {
-  const allServices = useQuery(api.cms.getAllServices);
-  const standardDetail = useQuery(api.cms.getStandardDetail);
-
-  if (allServices === undefined) {
-    return { services: null, standardDetail: null, isLoading: true };
-  }
-
-  const grouped: Record<string, typeof allServices> = {};
-  for (const s of allServices) {
-    if (!grouped[s.category]) grouped[s.category] = [];
-    grouped[s.category].push(s);
-  }
-  // Sort each category by order
-  for (const cat of Object.keys(grouped)) {
-    grouped[cat].sort((a, b) => a.order - b.order);
-  }
-
-  return { services: grouped, standardDetail: standardDetail ?? null, isLoading: false };
-}
-
-/**
- * Hook: returns the Standard Interior package
- */
-export function useStandardInterior() {
-  const data = useQuery(api.cms.getStandardInterior);
-  return { standardInterior: data ?? null, isLoading: data === undefined };
-}
-
-/**
- * Hook: returns the Standard Exterior package
- */
-export function useStandardExterior() {
-  const data = useQuery(api.cms.getStandardExterior);
-  return { standardExterior: data ?? null, isLoading: data === undefined };
-}
-
-/**
- * Hook: returns membership plans
- */
-export function useMemberships() {
-  const memberships = useQuery(api.cms.getMemberships);
-  if (memberships === undefined) {
-    return { memberships: null, isLoading: true };
-  }
-  return { memberships, isLoading: false };
-}
-
-/**
- * Hook: returns the URL for a photo slot.
- * If a custom photo was uploaded, returns the Convex storage URL.
- * Otherwise falls back to the static path.
- */
-export function usePhoto(slot: string, fallbackPath?: string): string {
-  const photo = useQuery(api.cms.getPhoto, { slot });
-  if (photo?.storageUrl) return photo.storageUrl;
-  if (photo?.staticPath) return photo.staticPath;
-  return fallbackPath ?? "";
-}
-
-/**
- * Hook: returns all photo slots (for admin panel)
- */
-export function useAllPhotos() {
-  const photos = useQuery(api.cms.getAllPhotos);
-  return { photos: photos ?? null, isLoading: photos === undefined };
+  return { services: SERVICES, isLoading: false };
 }

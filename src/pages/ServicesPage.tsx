@@ -453,21 +453,21 @@ export function ServicesPage() {
               <div className="rounded-2xl bg-card border border-border p-5">
                 <p className="text-xs font-bold text-gold uppercase tracking-widest mb-4">Standard Interior Add-ons</p>
                 {[...interiorPackages, ...interiorAddons].map((s) => (
-                  <ServiceRow key={s._id} service={s} />
+                  <ServiceRow key={s.name} service={s} />
                 ))}
               </div>
               {/* Exterior add-ons */}
               <div className="rounded-2xl bg-card border border-border p-5">
                 <p className="text-xs font-bold text-gold uppercase tracking-widest mb-4">Standard Exterior Add-ons</p>
                 {[...exteriorPackages, ...exteriorAddons].map((s) => (
-                  <ServiceRow key={s._id} service={s} />
+                  <ServiceRow key={s.name} service={s} />
                 ))}
               </div>
               {/* Ceramic add-ons */}
               <div className="rounded-2xl bg-card border border-border p-5 md:col-span-2 lg:col-span-1">
                 <p className="text-xs font-bold text-gold uppercase tracking-widest mb-4">Ceramic Add-ons</p>
                 {ceramicAddons.map((s) => (
-                  <ServiceRow key={s._id} service={s} />
+                  <ServiceRow key={s.name} service={s} />
                 ))}
               </div>
             </div>

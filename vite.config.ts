@@ -23,8 +23,6 @@ export default defineConfig({
         manualChunks: {
           // Core React runtime — cached across all pages
           "react-vendor": ["react", "react-dom", "react-router-dom"],
-          // Convex runtime — needed but can load in parallel
-          "convex-vendor": ["convex", "convex/react", "@convex-dev/auth/react"],
           // UI primitives — shared across pages
           "radix-ui": [
             "@radix-ui/react-accordion",
